@@ -6,7 +6,7 @@ A prefix sum array is a list of running totals: entry `i` holds the sum of the f
 
 ## The Problem
 
-You have a list and many questions of the form "what is the sum from index `l` to index `r`?".
+You have a list and many questions of the form "what is the sum from index `l` to index `r`?". Call the list `a`, and write `a[l..r]` for the values from index `l` to index `r`, both included.
 
 ```cells
 values: 3 -1 4 1 5 9
@@ -116,7 +116,7 @@ Step through the build, one running total at a time. Then change `l` and `r` and
 ## Other Shapes Of The Pattern
 
 - **Count instead of add:** prefix counts answer "how many vowels / ones / even numbers are in `a[l..r]`?" the same way.
-- **Subarray sum equals k:** walk once, keep each prefix total in a hash map, and ask "have I seen `total - k` before?". That finds every range adding up to `k` in `O(n)`.
+- **Subarray sum equals k:** walk once, keep each prefix total in a hash map, and ask "have I seen `total - k` before?". That counts every range adding up to `k` in `O(n)`.
 - **2D grids:** a prefix table over rows and columns answers "sum of this rectangle" with four lookups.
 
 ```quiz
@@ -146,9 +146,9 @@ The whole trick rests on being able to **undo**. "Everything up to `r`" contains
 
 Anything that can be undone works the same way. Counts work, because a count is a sum of ones and zeros. XOR works, because XOR-ing with the same value twice cancels it.
 
-A maximum cannot be undone. If the biggest value up to index 5 is 9, and the biggest value before index 2 is 3, that tells you nothing about the biggest value in `a[2..5]`: the 9 might be inside the range or before it. Range-maximum questions need a different structure, such as a sparse table or a segment tree.
+A maximum cannot be undone. Say the biggest value up to index 5 is 9, and the biggest value before index 2 is also 9. That tells you nothing about the biggest value in `a[2..5]`: `[9, 1, 2, 2, 2, 2]` and `[9, 1, 8, 2, 2, 2]` give the same two numbers, but the answers are 2 and 8. Once the 9 is in, nothing can take it back out. Range-maximum questions need a different structure, such as a sparse table or a segment tree.
 
-You rarely write the build loop by hand, either. In Python, `itertools.accumulate(a, initial=0)` produces exactly this array, leading `0` included.
+You rarely write the build loop by hand, either. In Python, `list(itertools.accumulate(a, initial=0))` produces exactly this array, leading `0` included.
 ```
 
 > **Interview tip:** When you hear "many queries" or "sum of a subarray", say "I can precompute running totals in `O(n)`, then each range is `prefix[r+1] - prefix[l]` in `O(1)`". Then mention the off-by-one before the interviewer has to.

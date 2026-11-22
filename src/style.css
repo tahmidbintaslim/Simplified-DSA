@@ -6023,3 +6023,60 @@ input:focus-visible,
   .playground-tool:active:not(:disabled) { transform: scale(0.94); }
   .playground-tool.is-wand:hover:not(:disabled) svg { animation: boop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 }
+
+/* --- Fixes from the live walk-through --- */
+.home-block-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 760px) {
+  /* The language switch and the section links must be reachable on a phone. */
+  .topbar-actions a.lang-switch {
+    display: inline-flex;
+    padding: 0 9px;
+  }
+
+  .topbar-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    min-height: 56px;
+  }
+
+  .topbar-actions { margin-left: auto; }
+
+  .topnav {
+    order: 3;
+    display: flex;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    border-top: 1px solid var(--line-soft);
+    scrollbar-width: none;
+  }
+
+  .topnav a:not([data-home]) {
+    display: inline-flex;
+    flex: none;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar .brand span { display: none; }
+}
+
+@media (max-width: 520px) {
+  /* No room beside the words: the tiles would sit on top of them. */
+  .closing-tiles { display: none; }
+}
+
+/* Score screen: the two buttons need air between them. */
+.quiz-runner .home-actions,
+.hub .home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

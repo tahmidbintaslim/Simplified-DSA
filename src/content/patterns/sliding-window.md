@@ -2,7 +2,7 @@
 
 A sliding window is a stretch of neighbouring values that you move along a list one step at a time. The trick is in how you move it: one value enters, one value leaves, and you fix up the answer you already had instead of working it out again. By the end of this lesson you will be able to say exactly how much work that saves, and why a window that grows and shrinks is still fast.
 
-> **Analogy:** You are on a train, looking out of a window that shows three houses at a time. When the train moves on by one house, a new house appears on the right and one slips away on the left. The house in the middle has not changed, so you do not need to look at it again.
+> **Analogy:** You are on a train, looking out of a window that shows three houses at a time. When the train moves on by one house, a new house appears on the right and one slips away on the left. The other two houses are still in view, so you do not need to look at them again.
 
 ## The Problem
 
@@ -86,7 +86,7 @@ Why: One addition for the value that enters, one subtraction for the value that 
 
 ## Try It
 
-Change `k` or type your own list, then step through. Teal is inside the window, and gold is the value that just entered. The line under the array compares the additions with recomputing every window. Make `k` bigger and watch which of the two numbers grows.
+Change `k` or type your own list, then step through. Teal is inside the window, and gold is the value that just entered. The line under the array compares the additions with recomputing every window. Try `k` = 2, 3, then 4 and watch which of the two numbers grows. (On a list this short the recomputing number stops growing after `k` = 4, because a bigger window leaves fewer windows to recompute. On a long list it keeps climbing.)
 
 ```demo
 ```
@@ -118,7 +118,18 @@ dim: 0
 note: Drop the left "a". The window "bca" is fine again, and the left edge stays at index 1. It never goes back.
 ```
 
-This looks like it could be slow: a loop that grows the window, with another loop inside it that shrinks. Drive one yourself and count. Take letters until the rule breaks, drop from the left until it is fixed, and keep an eye on the two bars.
+In code, that is a loop that grows the window, with another loop inside it that shrinks:
+
+```text
+start = 0
+for end from 0 to n-1:          # grow: take one value
+    add a[end] to the window
+    while the rule is broken:   # shrink
+        remove a[start];  start = start + 1
+    best = max(best, end - start + 1)
+```
+
+A loop inside a loop looks like it could be slow. Drive one yourself and count. Take letters until the rule breaks, drop from the left until it is fixed, and keep an eye on the two bars.
 
 ```widget
 window-stretch
@@ -156,7 +167,7 @@ Why: "A run of days" means consecutive values, and the rule ("total under 50") c
 | --- | --- | --- | --- |
 | Recompute every window | `O(n · k)` | `O(1)` | About `n` windows, and each one adds `k` values |
 | Fixed-size sliding window | `O(n)` | `O(1)` | Each slide is one addition and one subtraction |
-| Grow-and-shrink window | `O(n)` | `O(1)` for a running sum, up to `O(k)` for a set of what is inside | Each value enters once and leaves at most once |
+| Grow-and-shrink window | `O(n)` | `O(1)` for a running sum; a set of what is inside grows as large as the widest window | Each value enters once and leaves at most once |
 
 ```deep-dive
 title: Deep dive: how do negative numbers break a grow-and-shrink window?

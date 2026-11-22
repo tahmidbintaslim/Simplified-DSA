@@ -19,6 +19,7 @@ const WORDS = {
     big: (x, y, s, n) => `${x} + ${y} = ${s} was too big, and ${x} is the smallest partner ${y} had left. So all ${n} pair${n === 1 ? '' : 's'} left in ${y}'s column ${n === 1 ? 'is' : 'are'} too big: crossed out with one look.`,
     unsafeR: (x, y, s, t, risk) => `Not safe. ${x} + ${y} = ${s} is too small, but moving R would throw away ${y}'s column${risk ? `, and ${risk} there ${risk.includes(',') ? 'are' : 'is'} bigger than ${s}: one could be ${t}` : ''}. A too-small sum only rules out the row.`,
     unsafeL: (x, y, s, t, risk) => `Not safe. ${x} + ${y} = ${s} is too big, but moving L would throw away ${x}'s row${risk ? `, and ${risk} there ${risk.includes(',') ? 'are' : 'is'} smaller than ${s}: one could be ${t}` : ''}. A too-big sum only rules out the column.`,
+    last: (x, y, s, small) => `${x} + ${y} = ${s} is the last pair left, so either pointer ends the search. The rule still says: too ${small ? 'small, move L' : 'big, move R'}.`,
     found: (x, y, t, looks, all) => `${x} + ${y} = ${t}. Found after looking at ${looks} sums. Brute force could have needed all ${all}.`,
     none: (t, looks, all) => `The pointers met: no pair adds up to ${t}. All ${all} pairs were ruled out by looking at only ${looks} sums.`,
   },
@@ -35,6 +36,7 @@ const WORDS = {
     big: (x, y, s, n) => `${x} + ${y} = ${s} ছিল বেশি বড়, আর ${y}-এর বাকি সঙ্গীদের মধ্যে ${x}-ই সবচেয়ে ছোট। তাই ${y}-এর কলামের বাকি ${n}টি জোড়াই বেশি বড়: এক দেখাতেই সব বাদ।`,
     unsafeR: (x, y, s, t, risk) => `নিরাপদ নয়। ${x} + ${y} = ${s} বেশি ছোট, কিন্তু R সরালে ${y}-এর পুরো কলাম ফেলে দেওয়া হয়${risk ? `, অথচ সেখানে ${risk} আছে, যা ${s}-এর চেয়ে বড়: এর কোনোটা ${t} হতেই পারে` : ''}। যোগফল ছোট হলে শুধু সারিটাই বাদ দেওয়া যায়।`,
     unsafeL: (x, y, s, t, risk) => `নিরাপদ নয়। ${x} + ${y} = ${s} বেশি বড়, কিন্তু L সরালে ${x}-এর পুরো সারি ফেলে দেওয়া হয়${risk ? `, অথচ সেখানে ${risk} আছে, যা ${s}-এর চেয়ে ছোট: এর কোনোটা ${t} হতেই পারে` : ''}। যোগফল বড় হলে শুধু কলামটাই বাদ দেওয়া যায়।`,
+    last: (x, y, s, small) => `${x} + ${y} = ${s}-ই শেষ বাকি জোড়া, তাই যে পয়েন্টারই সরাও খোঁজা শেষ। তবু নিয়ম বলে: বেশি ${small ? 'ছোট, L সরাও' : 'বড়, R সরাও'}।`,
     found: (x, y, t, looks, all) => `${x} + ${y} = ${t}। ${looks}টি যোগফল দেখেই পাওয়া গেল। ব্রুট ফোর্সে ${all}টিই লাগতে পারত।`,
     none: (t, looks, all) => `পয়েন্টার দুটি মিলে গেল: কোনো জোড়ার যোগফল ${t} নয়। মাত্র ${looks}টি যোগফল দেখেই ${all}টি জোড়ার সবগুলো বাদ পড়ল।`,
   },
@@ -137,7 +139,8 @@ function pairGrid(root, { lang = 'en' }) {
       draw();
       flash(risk);
       const names = risk.map(([i, j]) => `${VALUES[i]} + ${VALUES[j]} = ${sum(i, j)}`).join(', ');
-      message.textContent = (move === 'R' ? w.unsafeR : w.unsafeL)(x, y, s, target, names);
+      // One pair left: the wrong button loses nothing, so "not safe" would be untrue.
+      message.textContent = risk.length ? (move === 'R' ? w.unsafeR : w.unsafeL)(x, y, s, target, names) : w.last(x, y, s, s < target);
       return;
     }
     const before = out.size;

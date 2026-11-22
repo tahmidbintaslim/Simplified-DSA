@@ -48,8 +48,8 @@ function pointerOrder(root, { lang = 'en' } = {}) {
       <div class="widget-actions"><button type="button" class="demo-button" data-act="reset">${w.reset}</button></div>
     </div>
     <div class="widget-actions pointer-order-lines" role="group" aria-label="${w.lines}">
-      <button type="button" class="demo-button" data-line="hook"><code>new.next = seven.next</code></button>
-      <button type="button" class="demo-button" data-line="cut"><code>seven.next = new</code></button>
+      <button type="button" class="demo-button" data-line="hook"><code>five.next = seven.next</code></button>
+      <button type="button" class="demo-button" data-line="cut"><code>seven.next = five</code></button>
     </div>
     <div class="pointer-order-stage"></div>
     <p class="widget-message" aria-live="polite"></p>

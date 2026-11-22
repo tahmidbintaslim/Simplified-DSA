@@ -138,7 +138,8 @@ test('array insert shifts one value per step and ends with the value in place', 
   assert.match(frames.at(-1).caption, /3 values shifted right/);
   // Never a duplicated value mid-shift: the gap travels instead.
   for (const f of frames) assert.equal(f.values.filter((v) => v === 15).length, 1);
-  assert.equal(arrayInsertFrames([1, 2], 2, 9).at(-1).caption.includes('0 values'), true);
+  // At the end nothing shifts, and the caption must not call that O(n).
+  assert.match(arrayInsertFrames([1, 2], 2, 9).at(-1).caption, /Nothing had to shift.*O\(1\)/);
 });
 
 test('array delete closes the gap one step at a time', async () => {
@@ -146,7 +147,7 @@ test('array delete closes the gap one step at a time', async () => {
   const frames = arrayDeleteFrames([4, 8, 15, 16, 42], 1);
   assert.deepEqual(frames.at(-1).values, [4, 15, 16, 42]);
   assert.match(frames.at(-1).caption, /3 values shifted left/);
-  assert.match(arrayDeleteFrames([7], 0).at(-1).caption, /0 values/);
+  assert.match(arrayDeleteFrames([7], 0).at(-1).caption, /Nothing had to shift.*O\(1\)/);
 });
 
 test('fast and slow pointers meet on a loop and find the middle without one', async () => {

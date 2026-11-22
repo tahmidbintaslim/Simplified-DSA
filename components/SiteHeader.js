@@ -1,6 +1,5 @@
-import { Suspense } from 'react';
 import Link from 'next/link';
-import { Show, SignInButton, UserButton } from '@clerk/nextjs';
+import AuthSlot from './AuthSlot.js';
 import { course, lessonPath } from '../lib/course.js';
 import { dict } from '../lib/i18n.js';
 import LangSwitch from './LangSwitch.js';
@@ -28,17 +27,7 @@ export default function SiteHeader({ lang }) {
           <SearchDialog lang={lang} items={searchItems(lang)} />
           <LangSwitch lang={lang} />
           <ThemeToggle labels={[t.switchTheme(false), t.switchTheme(true)]} />
-          {/* Only the account button waits for Clerk; the rest of the header renders at once. */}
-          <Suspense fallback={<span className="auth-slot" aria-hidden="true" />}>
-            <Show when="signed-out">
-              <SignInButton mode="redirect">
-                <button type="button" className="demo-button is-primary">{t.signIn}</button>
-              </SignInButton>
-            </Show>
-            <Show when="signed-in">
-              <UserButton />
-            </Show>
-          </Suspense>
+          <AuthSlot signInLabel={t.signIn} />
         </div>
       </div>
     </header>

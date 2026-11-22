@@ -14,7 +14,7 @@ highlight: 0
 note: 5 sits before 1, before 4 and before 2: three wrong pairs. 4 sits before 2: one more. This list has 4 wrong pairs.
 ```
 
-A computer cannot see the whole list at a glance the way you just did. It can only do two small things: **compare** two values, and **move** a value. Every sorting method is a plan for which two values to compare next. A good plan needs few comparisons. A poor plan needs many.
+A computer cannot see the whole list at a glance the way you just did. It can only do two small things: **compare** two values, and **move** a value. Every sorting method in this lesson is a plan for which two values to compare next. A good plan needs few comparisons. A poor plan needs many.
 
 ```quiz
 Q: How many pairs are in the wrong order in `[3, 1, 2]`?
@@ -28,7 +28,7 @@ Why: 3 comes before 1 and before 2, and it is bigger than both. 1 and 2 are fine
 
 ## Bubble Sort: Swap Neighbours
 
-Walk through the list comparing each pair of neighbours. If a pair is in the wrong order, swap it. After one full pass, the largest value has "bubbled" to the end.
+Walk through the list comparing each pair of neighbours. If a pair is in the wrong order, swap it. After one full pass, the largest value has "bubbled" to the end. Repeat the pass on the part that is not final yet. If a whole pass makes no swaps, the list is sorted and you can stop.
 
 Sort `[5, 1, 4, 2]`. Step through it with Next.
 
@@ -66,7 +66,7 @@ note: Pass 2: 1 and 4 are fine. 4 and 2 are not, so swap them.
 ```cells
 values: 1 2 4 5
 done: 2 3
-note: After pass 2: 4 is in place. Pass 3 makes no swaps, so the list is sorted and we stop early.
+note: After pass 2: 4 is in place. Pass 3 compares 1 and 2, finds them in order, and the list is sorted.
 ```
 
 Count the swaps: four. That is the number of wrong pairs we counted at the start, and it is no accident. Swapping two neighbours fixes exactly one wrong pair, never more.
@@ -111,11 +111,27 @@ Selection sort moves very little: at most one swap per position. But to be sure 
 Keep the left part sorted. Take the next value and slide it left until it fits.
 
 ```cells
+values: 5 1 4 2
+pointers: next=1
+highlight: 1
+done: 0
+note: Same list. 5 alone is a sorted hand. Pick up 1 and slide it left past 5.
+```
+
+```cells
+values: 1 5 4 2
+pointers: next=2
+highlight: 2
+done: 0 1
+note: Pick up 4. It slides left past 5 and stops after 1.
+```
+
+```cells
 values: 1 4 5 2
 pointers: next=3
 highlight: 3
 done: 0 1 2
-note: The first three values are sorted. Pick up 2 and slide it left past 5 and 4.
+note: Now the first three values are sorted. Pick up 2 and slide it left past 5 and 4.
 ```
 
 ```cells
@@ -138,7 +154,7 @@ Why: 2, 4 and 5 are already bigger than the value on their left, so they stay. O
 
 ## Why The Simple Sorts Are Slow
 
-All three methods so far fix the list one neighbour at a time. A list can hold a lot of wrong pairs: in the worst case, every pair. With `n` values there are `n × (n − 1) / 2` pairs.
+All three methods so far learn about the list one pair at a time: each comparison settles the order of just two values. A list can hold a lot of wrong pairs: in the worst case, every pair. With `n` values there are `n × (n − 1) / 2` pairs.
 
 | Values | Pairs |
 | --- | --- |

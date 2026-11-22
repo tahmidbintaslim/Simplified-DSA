@@ -2,7 +2,7 @@
 
 Big O is a way to talk about growth. It answers one question: when the input gets bigger, how fast does the work grow? It is the shared language every algorithm lesson (and every coding interview) uses. By the end of this lesson you will be able to look at a loop and name its growth shape, and explain why `100 × n` steps and `n` steps get the same label while `n × n` does not.
 
-> **Analogy:** Three ways to find a friend's name. Looking at their name tag takes the same time in any crowd (constant). Asking every person in the room takes longer as the room fills (linear). Introducing every person to every other person explodes as the room fills (quadratic).
+> **Analogy:** Three jobs in a crowded room. Looking at their name tag takes the same time in any crowd (constant). Asking every person in the room takes longer as the room fills (linear). Introducing every person to every other person explodes as the room fills (quadratic).
 
 ## The Core Idea
 
@@ -182,11 +182,11 @@ The two often trade against each other. Remembering what you have already seen i
 title: Deep dive: is Big O the same as "worst case"?
 Not quite; they answer two different questions.
 
-**Big O is an upper bound on growth.** Saying "the work is `O(n)`" means: past some input size, the work is never more than some fixed constant times `n`. You watched both of those numbers in the widget: the constant was A's steps per item, and the "past some size" was the crossover.
+**Big O is an upper bound on growth.** Saying "the work is `O(n)`" means: past some input size, the work is never more than some fixed constant times `n`. You saw both ideas in the widget. A's work was exactly 100 × n at every size, so its constant was its steps per item. And "past some input size" is why small inputs do not count: below the crossover B was ahead, and Big O ignores that stretch.
 
 **Best, worst and average case say which input you are talking about.** Take the scan from the top of this lesson. Best case, the value is in the first slot: 1 check. Worst case, it is last or missing: `n` checks. On average, when the value is equally likely to be anywhere, about `n / 2` checks, which is still `O(n)` once the constant is dropped.
 
-So the full sentence is "linear search is `O(n)` in the worst case". When people leave the last part out, they almost always mean the worst case, because it is the promise you can rely on.
+So the full sentence is "the one-by-one scan (called linear search) is `O(n)` in the worst case". When people leave the last part out, they almost always mean the worst case, because it is the promise you can rely on.
 ```
 
 > **Interview tip:** State the brute-force Big O first, then improve it. "Checking every pair is `O(n²)`; with a hash set I can do it in `O(n)` time and `O(n)` space" shows exactly the reasoning interviewers look for.
@@ -200,14 +200,14 @@ So the full sentence is "linear search is `O(n)` in the worst case". When people
 
 ## Practice Prompt
 
-You have 100 names. How many checks does it take to print each name once? To compare every name with every other name? What about 1,000 names?
+You have 100 names. How many steps does it take to print each name once? To compare every name with every other name? What about 1,000 names?
 
 ```answer
-Printing each name once is 100 checks, one per name: `O(n)`.
+Printing each name once is 100 steps, one per name: `O(n)`.
 
 Comparing every name with every other name with a loop inside a loop is 100 × 100 = 10,000 checks (4,950 if each pair is compared only once): `O(n²)`.
 
-With 1,000 names, printing takes 1,000 checks, but comparing takes 1,000,000 (499,500 unique pairs). Ten times the names means ten times the printing work, and a hundred times the comparing work.
+With 1,000 names, printing takes 1,000 steps, but comparing takes 1,000,000 checks (499,500 unique pairs). Ten times the names means ten times the printing work, and a hundred times the comparing work.
 ```
 
 ## Sources Checked

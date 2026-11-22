@@ -1,6 +1,6 @@
 # Stacks and Queues
 
-Stacks and queues are not new ways to store memory. They are rules about which value comes out next. Two tiny rules, and they show up everywhere: undo buttons, printers, web servers and maze solvers. By the end of this lesson you will be able to predict what comes out of each one, pick the right one for a problem, and explain why a queue needs one clever trick that a stack does not.
+Stacks and queues are not new ways to store data. They are rules about which value comes out next. Two tiny rules, and they show up everywhere: undo buttons, printers, web servers and maze solvers. By the end of this lesson you will be able to predict what comes out of each one, pick the right one for a problem, and explain why a queue needs one clever trick that a stack does not.
 
 > **Analogy:** A stack is a pile of plates: you add and take from the top, so the last plate in is the first out. A queue is a line at a shop: you join at the back and leave from the front, so the first person in is the first out.
 
@@ -66,7 +66,7 @@ Why: C was pushed last, so pop removes C. That leaves B on top.
 A stack fits any job where the most recent unfinished thing must be dealt with first.
 
 - **Undo:** every action is pushed; undo pops the most recent one.
-- **Function calls:** the computer pushes each call and pops it when it returns, which is how it knows where to continue. Recursion that never stops keeps pushing until the space runs out: a "stack overflow". Python stops earlier, at a depth limit, and raises `RecursionError`.
+- **Function calls:** the computer pushes each call and pops it when it returns, which is how it knows where to continue. A function that keeps calling itself and never stops (runaway recursion) keeps pushing until the space runs out: a "stack overflow". Python stops earlier, at a depth limit, and raises `RecursionError`.
 - **Matching brackets:** push every opening bracket; on every closing bracket, pop and check that the two are a pair. The text is balanced if every pop found its partner and the stack ends empty.
 - **Depth-first search:** go as deep as possible, then back up to the most recent turning.
 
@@ -76,7 +76,7 @@ Two operations: `enqueue` joins at the back, `dequeue` leaves from the front. St
 
 ```cells
 values: 3 _ _
-pointers: front=0
+pointers: front=0 back=0
 highlight: 0
 note: enqueue 3. It is the only value, so it is at the front.
 ```
@@ -135,13 +135,15 @@ The fix is to stop moving the values and move the **front** instead. Keep an ind
 slot for the next value = (front + how many are waiting) % number of slots
 ```
 
-Try it. Dequeue twice, then enqueue until the back goes past slot 5, and watch where the next value lands.
+`%` means "the remainder after dividing", so the answer is always a real slot number.
+
+Try it. Dequeue twice, then enqueue until "next in" goes past slot 5, and watch where the next value lands.
 
 ```widget
 ring-queue
 ```
 
-No value ever changed slot. Each operation wrote one slot and changed one index, which is `O(1)` however long the queue is. The `%` (remainder) is what bends the straight array into a ring: slot 5 is followed by slot 0.
+No value ever changed slot. Each operation wrote one slot and changed one index, which is `O(1)` however long the queue is. The `%` is what bends the straight array into a ring: slot 5 is followed by slot 0.
 
 > **Key idea:** A queue stays `O(1)` at both ends by moving its indexes, not its values.
 
@@ -170,7 +172,7 @@ Add is `O(1)` "usually", for the same reason as appending to any growable array:
 
 ```deep-dive
 title: Deep dive: what should I actually type for a queue?
-Most languages ship one structure that is fast at both ends, called a deque (said "deck", short for double-ended queue). It can act as a stack or as a queue.
+Many languages (Python, Java, C++, Rust, Kotlin) ship one structure that is fast at both ends, called a deque (said "deck", short for double-ended queue). It can act as a stack or as a queue.
 
 - **Python:** `collections.deque`. Its documentation says appends and pops are about `O(1)` at either end, while a plain `list` pays `O(n)` for `pop(0)` and `insert(0, v)` because the rest of the data has to move. So `list.append` and `list.pop()` make a good stack, but `list.pop(0)` makes a slow queue.
 - **Java:** `ArrayDeque`, a resizable array used as a ring. Its documentation says it is likely to be faster than the old `Stack` class as a stack, and faster than `LinkedList` as a queue.

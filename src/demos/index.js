@@ -96,7 +96,7 @@ const ARRAY_UI = {
     badIndex: (last) => `Index must be a whole number from 0 to ${last}.`,
     readCaption: (i, v) => `array[${i}] is ${v}. One address calculation, no scan: O(1).`,
     appended: (v, i) => `Appended ${v} at index ${i}. Nothing moved: O(1).`,
-    moved: (m) => `${m} value${m === 1 ? '' : 's'} moved. Step through to watch each one.`,
+    moved: (m) => `${m} value${m === 1 ? '' : 's'} moved.${m ? ' Step through to watch each one.' : ''}`,
     start: 'Pick an operation. Watch how many values have to move.',
     hint: 'Read and Append move nothing. Insert and Delete shift every value after i.',
     kept: 'The demo still shows the previous values.',
@@ -108,7 +108,7 @@ const ARRAY_UI = {
     badIndex: (last) => `ইনডেক্স হতে হবে 0 থেকে ${last}-এর মধ্যে একটি পূর্ণসংখ্যা।`,
     readCaption: (i, v) => `array[${i}] হলো ${v}। একটা ঠিকানার হিসাব, কোনো খোঁজাখুঁজি নেই: O(1)।`,
     appended: (v, i) => `ইনডেক্স ${i}-এ ${v} যোগ হলো। কিছুই সরেনি: O(1)।`,
-    moved: (m) => `${m}টি মান সরেছে। প্রতিটি ধাপে ধাপে দেখো।`,
+    moved: (m) => `${m}টি মান সরেছে।${m ? ' প্রতিটি ধাপে ধাপে দেখো।' : ''}`,
     start: 'একটা কাজ বেছে নাও। দেখো কয়টি মান সরাতে হয়।',
     hint: 'পড়া আর শেষে যোগ করায় কিছু সরে না। যোগ আর মোছায় i-এর পরের সব মান সরে।',
     kept: 'ডেমোতে আগের মানগুলোই দেখানো হচ্ছে।',
@@ -200,21 +200,23 @@ const LIST_UI = {
     value: 'Value', head: 'Insert at head', tail: 'Insert at tail', find: 'Find', remove: 'Remove',
     start: 'Each node holds a value and a pointer to the next node.',
     full: (max) => `The demo holds at most ${max} nodes. Remove one first.`,
-    headDone: (v) => `New node ${v} points at the old head. Only one pointer changed: O(1). Nothing shifted.`,
+    headDone: (v) => `New node ${v} points at the old head, and head now points at ${v}. Two pointers written, nothing shifted: O(1).`,
     tailDone: (walked, v) => `Walked ${walked} node${walked === 1 ? '' : 's'} to find the end, then linked ${v}: O(n). (Keeping a tail pointer makes this O(1).)`,
     missing: (n, v) => `Walked all ${n} nodes: ${v} is not in the list. Search is O(n), there is no index to jump to.`,
-    found: (v, i) => `Found ${v} after walking ${i + 1} node${i ? 's' : ''}. A list cannot jump to position ${i}: O(n).`,
+    found: (v, i) => `Walked past ${i} node${i === 1 ? '' : 's'} and found ${v} at the next one. A list cannot jump there: O(n).`,
     removed: (v) => `Walked to ${v}, then pointed the previous node past it. Unlinking is O(1); finding it was O(n).`,
+    removedHead: (v) => `${v} was the head, so head now points at the next node. No walk: O(1).`,
   },
   bn: {
     value: 'মান', head: 'head-এ যোগ করো', tail: 'tail-এ যোগ করো', find: 'খোঁজো', remove: 'সরাও',
     start: 'প্রতিটি নোডে থাকে একটা মান আর পরের নোডের দিকে একটা পয়েন্টার।',
     full: (max) => `ডেমোতে সর্বোচ্চ ${max}টি নোড রাখা যায়। আগে একটা সরাও।`,
-    headDone: (v) => `নতুন নোড ${v} পুরোনো head-এর দিকে পয়েন্ট করছে। বদলেছে শুধু একটা পয়েন্টার: O(1)। কিছুই সরেনি।`,
+    headDone: (v) => `নতুন নোড ${v} পুরোনো head-এর দিকে দেখাচ্ছে, আর head এখন ${v}। লেখা হলো মাত্র দুটি পয়েন্টার, কিছুই সরেনি: O(1)।`,
     tailDone: (walked, v) => `শেষ মাথা খুঁজতে ${walked}টি নোড হাঁটতে হলো, তারপর ${v} জুড়ে দেওয়া হলো: O(n)। (একটা tail পয়েন্টার রাখলে এটাও O(1) হয়।)`,
     missing: (n, v) => `${n}টি নোডই হেঁটে দেখা হলো: ${v} লিস্টে নেই। খোঁজা O(n), লাফ দেওয়ার মতো কোনো ইনডেক্স নেই।`,
-    found: (v, i) => `${i + 1}টি নোড হেঁটে ${v} পাওয়া গেল। লিস্ট সরাসরি ${i} নম্বর জায়গায় লাফ দিতে পারে না: O(n)।`,
-    removed: (v) => `${v} পর্যন্ত হেঁটে গিয়ে আগের নোডকে ওকে টপকে পরের নোডের দিকে পয়েন্ট করানো হলো। খুলে ফেলা O(1); খুঁজে পাওয়াটাই ছিল O(n)।`,
+    found: (v, i) => `${i}টি নোড পার হয়ে পরেরটাতেই ${v} পাওয়া গেল। লিস্ট সরাসরি সেখানে লাফ দিতে পারে না: O(n)।`,
+    removed: (v) => `${v} পর্যন্ত হেঁটে গিয়ে আগের নোডকে ওকে টপকে পরের নোডের দিকে দেখানো হলো। খুলে ফেলা O(1); খুঁজে পাওয়াটাই ছিল O(n)।`,
+    removedHead: (v) => `${v} ছিল head, তাই head এখন পরের নোডকে দেখাচ্ছে। হাঁটতে হয়নি: O(1)।`,
   },
 };
 
@@ -297,7 +299,7 @@ function mountLinkedList(root, { lang = 'en' } = {}) {
       } else {
         values.splice(index, 1);
         draw({ walked: index });
-        caption.textContent = w.removed(value);
+        caption.textContent = index === 0 ? w.removedHead(value) : w.removed(value);
       }
     }
   });
@@ -338,7 +340,7 @@ function mountStackQueue(root, { lang = 'en' } = {}) {
   const w = STACK_UI[lang] ?? STACK_UI.en;
   const stack = [3, 8];
   const queue = [3, 8];
-  let next = 12;
+  const next = { push: 12, enqueue: 12 }; // one counter each, so both get the same values
   let lastPushed = null; // the value pushed most recently, until it is popped
   const MAX = 8;
 
@@ -404,7 +406,7 @@ function mountStackQueue(root, { lang = 'en' } = {}) {
     if (op === 'push' || op === 'enqueue') {
       const list = op === 'push' ? stack : queue;
       if (list.length >= MAX) return (caption.textContent = w.full(MAX));
-      const value = next++;
+      const value = next[op]++;
       list.push(value);
       if (op === 'push') lastPushed = value;
       draw(op === 'push' ? { stack: stack.length - 1 } : { queue: queue.length - 1 });
@@ -447,16 +449,16 @@ const HASH_UI = {
   },
   bn: {
     key: 'কী', insert: 'যোগ করো', find: 'খোঁজো', remove: 'সরাও',
-    start: '"act" লিখে দেখো: এতে "cat"-এর অক্ষরগুলোই আছে, তাই হ্যাশও এক। একেই বলে কলিশন।',
+    start: '"act" লিখে দেখো: এতে "cat"-এর অক্ষরগুলোই আছে, তাই হ্যাশও এক। একেই বলে collision।',
     typeKey: 'আগে একটা কী লেখো।',
     bucket: (i) => `বাকেট ${i}`,
-    load: (count, b) => `লোড ফ্যাক্টর: ${count}টি কী / ${b}টি বাকেট = ${(count / b).toFixed(2)}`,
+    load: (count, b) => `Load factor: ${count}টি কী / ${b}টি বাকেট = ${(count / b).toFixed(2)}`,
     dup: (k, i) => `${k} আগে থেকেই বাকেট ${i}-এ আছে। প্রতিটি কী আলাদা হয়।`,
-    full: (i) => `এই ডেমোতে বাকেট ${i} ভরে গেছে। আসল টেবিলে লোড ফ্যাক্টর বেশি হলে টেবিল বড় করে আবার হ্যাশ (rehash) করা হয়।`,
-    collision: (i, others, k) => `কলিশন: বাকেট ${i}-এ আগে থেকেই ${others}টি কী আছে। ${k} সেই চেইনে যোগ হলো।`,
+    full: (i) => `এই ডেমোতে বাকেট ${i} ভরে গেছে। আসল টেবিলে load factor বেশি হলে টেবিল বড় করে আবার হ্যাশ (rehash) করা হয়।`,
+    collision: (i, others, k) => `Collision: বাকেট ${i}-এ আগে থেকেই ${others}টি কী আছে। ${k} সেই chain-এ যোগ হলো।`,
     straight: (k, i) => `${k} সোজা গিয়ে খালি বাকেট ${i}-এ বসল। গড়ে O(1)।`,
     notFound: (i, k) => `বাকেট ${i}-এ ${k} নেই, তাই টেবিলেও নেই। দেখতে হলো শুধু একটা বাকেট।`,
-    found: (i, k, checks) => `সোজা বাকেট ${i}-এ লাফিয়ে গিয়ে চেইনের ${checks}টি কী দেখে ${k} পাওয়া গেল।`,
+    found: (i, k, checks) => `সোজা বাকেট ${i}-এ লাফিয়ে গিয়ে chain-এর ${checks}টি কী দেখে ${k} পাওয়া গেল।`,
     notIn: (k, i) => `${k} বাকেট ${i}-এ নেই। সরানোর মতো কিছু নেই।`,
     removed: (k, i) => `বাকেট ${i} থেকে ${k} সরানো হলো।`,
   },
@@ -1340,12 +1342,12 @@ const FAST_SLOW_UI = {
     status: (loopTo, n, steps) => `${loopTo >= 0 ? `Node ${n - 1} points back to node ${loopTo}. ` : ''}Fast and slow: ${steps} step${steps === 1 ? '' : 's'}, two pointers of memory. A "visited" set would remember up to ${n} nodes.`,
   },
   bn: {
-    nodes: 'নোড', points: 'শেষ নোড পয়েন্ট করে', run: 'চালাও',
+    nodes: 'নোড', points: 'শেষ নোড দেখায়', run: 'চালাও',
     keyHit: 'slow আর fast যেখানে আছে', keyFound: 'যেখানে দুজন মেলে', keyGap: 'পেছনে ফেরার লুপ',
     noLoop: 'কিছুই না (লুপ নেই)', node: (i, name) => `নোড ${i} (${name})`,
     question: (f) => `fast এখন নোড ${f}-এ। দুই ধাপ পরে কোথায় গিয়ে নামবে?`,
     explain: (from, to, round) => `fast নোড ${from} থেকে দুটো next পয়েন্টার ধরে ${round ? 'লুপ ঘুরে ' : ''}নোড ${to}-এ নামে।`,
-    status: (loopTo, n, steps) => `${loopTo >= 0 ? `নোড ${n - 1} আবার নোড ${loopTo}-এর দিকে পয়েন্ট করে। ` : ''}ফাস্ট ও স্লো: ${steps} ধাপ, মেমরি লাগে মাত্র দুটো পয়েন্টার। একটা "visited" সেট রাখলে ${n}টি পর্যন্ত নোড মনে রাখতে হতো।`,
+    status: (loopTo, n, steps) => `${loopTo >= 0 ? `নোড ${n - 1} ফিরে নোড ${loopTo}-কে দেখায়।` : ''}ফাস্ট ও স্লো: ${steps} ধাপ, মেমরি লাগে মাত্র দুটো পয়েন্টার। একটা "visited" সেট রাখলে ${n}টি পর্যন্ত নোড মনে রাখতে হতো।`,
   },
 };
 

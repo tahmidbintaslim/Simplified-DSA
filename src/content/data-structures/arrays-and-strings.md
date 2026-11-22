@@ -1,6 +1,6 @@
 # Arrays and Strings
 
-An array is a row of values kept in order, each with a number called its index. It is the simplest data structure there is, and almost every other one is built on top of it. Its whole personality comes from one decision: the values sit **right next to each other** in memory. That one decision makes some things instant and other things slow, and by the end of this lesson you will be able to say exactly which, and why.
+An array is a row of values kept in order, each with a number called its index. It is the simplest data structure there is, and many others are built on top of it. Its whole personality comes from one decision: the values sit **right next to each other** in memory. That one decision makes some things instant and other things slow, and by the end of this lesson you will be able to say exactly which, and why.
 
 > **Analogy:** Picture a row of numbered lockers in a school hallway, all the same width. If you know the locker number, you walk straight to it. You never open lockers 0, 1 and 2 to find locker 3.
 
@@ -101,7 +101,7 @@ Why: Every value after the deleted one shifts one slot left to close the gap, so
 
 ## Try It
 
-Now drive a real array. Read a value, then insert and delete at different indexes, and watch the teal cells: those are the values that had to move. Turn on "Predict first" to guess before each step.
+Now drive a real array. Read a value, then insert and delete at different indexes, and watch the teal cells: those are the values that had to move. Before you press Insert or Delete, guess how many values will move.
 
 ```demo
 ```
@@ -122,7 +122,7 @@ But there is a catch hiding in that word "character". What you see on screen is 
 string-bytes
 ```
 
-English letters are the easy case: one character, one code point, one byte. Bangla is not. The `বা` you see is two code points joined together (`ব` and the vowel sign `া`), the `ং` attaches to them too, and each code point takes 3 bytes in UTF-8. So `বাংলা` is 2 clusters on screen (`বাং` and `লা`), Python's `len()` says 5, and it is stored as 15 bytes.
+English letters are the easy case: one character, one code point, one byte. Bangla is not. The `বা` you see is two code points joined together (`ব` and the vowel sign `া`), the `ং` attaches to them too, and each code point takes 3 bytes in UTF-8. So a reader counts three letters (`বা`, `ং`, `লা`), the computer's text rules group them into 2 clusters on screen (`বাং` and `লা`), Python's `len()` says 5, and UTF-8 needs 15 bytes.
 
 > **Watch out:** Slicing a string by position can cut a character in half. `"বাংলা"[0]` in Python is `ব`, not `বা`. And in many languages strings cannot be changed in place (they are immutable), so "changing" one builds a new string, which costs `O(n)`.
 
@@ -151,7 +151,7 @@ Why: len() counts code points: ব, া, ং, ল and া. The vowel signs and �
 
 ```deep-dive
 title: Deep dive: how can appending be O(1) if the array sometimes copies itself?
-A growable array (Python's `list`, JavaScript's `Array`, Java's `ArrayList`, Go's slice, Rust's `Vec`) reserves more boxes than it needs. Appending just fills the next spare box. When the spares run out, it grabs a block about twice as big and copies everything over. That copy is `O(n)`, but it happens so rarely that, averaged over many appends, each one costs `O(1)`. This is called **amortized** constant time.
+A growable array (Python's `list`, JavaScript's `Array`, Java's `ArrayList`, Go's slice, Rust's `Vec`) reserves more boxes than it needs. Appending just fills the next spare box. When the spares run out, it grabs a bigger block (bigger by a fixed fraction: about 2× in Rust, 1.5× in Java, about 1.125× in Python) and copies everything over. That copy is `O(n)`, but because the block grows by a fraction and not by a fixed number of boxes, it happens so rarely that, averaged over many appends, each one costs `O(1)`. This is called **amortized** constant time.
 ```
 
 ## Language Differences

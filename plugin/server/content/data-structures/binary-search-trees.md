@@ -11,6 +11,8 @@ Each node has a value and up to two children: left and right. One rule holds at 
 - everything in the **left** branch is **smaller**,
 - everything in the **right** branch is **larger**.
 
+Three words you will need: the top node is the **root**, the node directly above another is its **parent**, and a node with no children is a **leaf**.
+
 ```text
           50
         /    \
@@ -73,7 +75,7 @@ arrival-order
 
 You just built two very different trees from the same data. When a middle value arrives first, it splits the rest into two equal halves, and the tree stays short. When each arrival is larger (or smaller) than everything before it, every node gets one child and the tree is a list wearing a costume.
 
-- **Balanced:** with `n` values the height is about `log₂ n`. A million values fit in about 20 levels.
+- **Balanced:** with `n` values the height is about `log₂ n`. (`log₂ n` is how many times you can halve `n` before you reach 1.) A million values fit in about 20 levels.
 - **Degenerate:** insert `1, 2, 3, 4, 5` in order and every node goes right. The tree becomes a line, and search is `O(n)`, no better than a list.
 
 ```text

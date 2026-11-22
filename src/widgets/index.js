@@ -161,11 +161,11 @@ function guessGame(root, config) {
 const HALVING_WORDS = {
   en: {
     label: 'Values in the list:', values: (n) => `${n} values`, start: 'Start', check: (i) => `Check ${i}`, left: (n) => `${n} left`,
-    message: (n, checks) => `${n} values, at most ${checks} checks. A left-to-right scan could need all ${n}.`,
+    message: (n, checks) => `${n} values: ${checks - 1} checks cut it down to one value, and one more check looks at that value. At most ${checks} checks. A left-to-right scan could need all ${n}.`,
   },
   bn: {
     label: 'তালিকায় মান:', values: (n) => `${n}টি মান`, start: 'শুরু', check: (i) => `চেক ${i}`, left: (n) => `${n}টি বাকি`,
-    message: (n, checks) => `${n}টি মান, সর্বোচ্চ ${checks}টি চেক। বাম থেকে ডানে খুঁজলে হয়তো ${n}টিই দেখতে হতো।`,
+    message: (n, checks) => `${n}টি মান: ${checks - 1}টি চেকে একটা মান বাকি থাকে, আর সেটা দেখতে লাগে আরও একটা চেক। সর্বোচ্চ ${checks}টি চেক। বাম থেকে ডানে খুঁজলে হয়তো ${n}টিই দেখতে হতো।`,
   },
 };
 
@@ -495,22 +495,22 @@ const BYTES_WORDS = {
     label: 'Text',
     seen: 'What you see (characters)',
     points: 'Code points (what Python len() counts)',
-    bytes: 'Bytes in UTF-8 (what is stored)',
+    bytes: 'Bytes in UTF-8 (how it is saved in a file)',
     note: (g, c, b) =>
       g === c && c === b
-        ? `Plain English letters: one character, one code point, one byte each. Easy mode.`
-        : `${g} character${g === 1 ? '' : 's'} on screen, ${c} code point${c === 1 ? '' : 's'}, ${b} bytes in memory. Indexing a string by position can split a character in half, so slice text carefully.`,
+        ? `Plain English letters and digits: one character, one code point, one byte each. Easy mode.`
+        : `${g} character${g === 1 ? '' : 's'} on screen, ${c} code point${c === 1 ? '' : 's'}, ${b} bytes in UTF-8. Indexing a string by position can split a character in half, so slice text carefully.`,
   },
   bn: {
     goal: 'যেকোনো লেখা লেখো। একই স্ট্রিং, তিনভাবে গোনা।',
     label: 'লেখা',
     seen: 'যা চোখে দেখো (অক্ষর)',
     points: 'কোড পয়েন্ট (Python len() যা গোনে)',
-    bytes: 'UTF-8-এ বাইট (যা আসলে জমা থাকে)',
+    bytes: 'UTF-8-এ বাইট (ফাইলে যেভাবে জমা হয়)',
     note: (g, c, b) =>
       g === c && c === b
-        ? `সাধারণ ইংরেজি অক্ষর: প্রতিটি অক্ষর মানে একটা কোড পয়েন্ট, একটা বাইট। সহজ ব্যাপার।`
-        : `পর্দায় ${g}টি অক্ষর, ${c}টি কোড পয়েন্ট, মেমরিতে ${b} বাইট। "বা" দেখতে একটা অক্ষর, কিন্তু ভেতরে ব-এর সাথে া কার জোড়া। তাই অবস্থান ধরে স্ট্রিং কাটলে অক্ষর ভেঙে যেতে পারে।`,
+        ? `সাধারণ ইংরেজি অক্ষর আর অঙ্ক: প্রতিটি অক্ষর মানে একটা কোড পয়েন্ট, একটা বাইট। সহজ ব্যাপার।`
+        : `পর্দায় ${g}টি অক্ষর, ${c}টি কোড পয়েন্ট, UTF-8-এ ${b} বাইট। একটা অক্ষর দেখতে এক হলেও ভেতরে কয়েকটি কোড পয়েন্ট থাকতে পারে। তাই অবস্থান ধরে স্ট্রিং কাটলে অক্ষর ভেঙে যেতে পারে।`,
   },
 };
 

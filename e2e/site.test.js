@@ -440,7 +440,7 @@ test('motion: stack, queue and list keep their elements, so values move instead 
   assert.equal(await firstQueueItem.evaluate((el) => el.isConnected), true);
   await page.click('[data-op="push"]');
   await page.click('[data-op="pop"]');
-  assert.match(await page.textContent('.demo-caption'), /Popped 13/);
+  assert.match(await page.textContent('.demo-caption'), /Popped 12/);
   assert.equal(await page.locator('.stack-view .stack-item').count(), 2);
   await page.close();
 
@@ -494,7 +494,7 @@ test('lesson widgets: the guess game plays, halving counts, the bug lab breaks, 
   assert.match(await game.locator('.widget-message').textContent(), /^Found \d+ in [1-5] guess/);
   assert.equal(await game.locator('.guess-card.is-found').count(), 1);
 
-  assert.match(await page.textContent('.widget-halving .widget-message'), /1,000,000 values, at most 20 checks/);
+  assert.match(await page.textContent('.widget-halving .widget-message'), /1,000,000 values: 19 checks cut it down to one value.*At most 20 checks/);
 
   const lab = page.locator('.widget-bug-lab');
   await lab.locator('[data-bug="strict"]').check();
