@@ -8,7 +8,7 @@ A heap is the structure to reach for when you keep asking one question: "what is
 
 A **priority queue** is a collection with three jobs: add a value, look at the smallest value, and remove the smallest value. ("Smallest" stands for "most urgent": priority 1 goes before priority 5. Flip the comparison and you get "largest first".)
 
-You already know two ways to build one, and each is good at one job by being bad at another.
+You already know two ways to build one, and each is good at one job by being bad at another:
 
 - **An unsorted array.** Adding is an append, `O(1)`. But finding the smallest means looking at every value, `O(n)`.
 - **A sorted array.** The smallest sits at one end, `O(1)`. But adding a value means shifting others to make room, `O(n)`.
@@ -30,9 +30,7 @@ A heap is a binary tree that obeys two rules.
     9   7   8   4
 ```
 
-Check the order rule at 5: its children are 9 and 7, both bigger. Now notice what the rule does **not** say. 5 is on the left and the smaller 3 is on the right. 9 sits a level above 4. Nothing compares a left child with a right child, or one branch with another. A heap is not sorted.
-
-It promises one thing only: walk down any path and the values never get smaller. So the smallest value of all has nowhere to be except the root.
+Check the order rule at 5: its children are 9 and 7, both bigger. Now notice what the rule does **not** say. 5 is on the left and the smaller 3 is on the right. 9 sits a level above 4. Nothing compares a left child with a right child, or one branch with another. A heap is not sorted. It promises one thing only: walk down any path and the values never get smaller. So the smallest value of all has nowhere to be except the root.
 
 Compare that with a binary search tree, whose rule sorts left against right. That stronger rule is what lets you search a BST. A heap's rule only looks up and down, so you cannot search a heap quickly, but the rule is much cheaper to keep true.
 
@@ -62,9 +60,7 @@ Because each level is exactly twice as long as the last, family members are foun
 - its children are at `2i + 1` and `2i + 2`,
 - its parent is at `(i - 1) // 2` (`//` means divide and drop the remainder).
 
-Check it on 5, at index 1: its children should be at indexes 3 and 4, and those hold 9 and 7. If a child index lands past the end of the array, that child does not exist.
-
-Below is a heap of ten values, drawn both ways. Click a cell, or walk with the buttons. Try to get from the root down to 11 using only the "go to child" buttons, and watch the arithmetic each time.
+Check it on 5, at index 1: its children should be at indexes 3 and 4, and those hold 9 and 7. If a child index lands past the end of the array, that child does not exist. Below is a heap of ten values, drawn both ways. Click a cell, or walk with the buttons. Try to get from the root down to 11 using only the "go to child" buttons, and watch the arithmetic each time.
 
 ```widget
 heap-index
@@ -113,9 +109,7 @@ done: 1
 note: The parent of index 1 is index 0, which held 2. 1 < 2, so they swap. 1 is at the root with nothing above it: done in 3 swaps.
 ```
 
-A swap never causes trouble off to the side. When 1 took the place of 5, it also became the parent of 7. But 7 was already no smaller than 5, and 1 is smaller still.
-
-Each swap lifts the value one level, and it cannot go higher than the root. A complete tree of `n` values has about `log₂ n` levels, and unlike a binary search tree it can never grow into a line, because the shape rule forbids it. A million values means 20 levels, so at most 19 swaps.
+A swap never causes trouble off to the side. When 1 took the place of 5, it also became the parent of 7. But 7 was already no smaller than 5, and 1 is smaller still. Each swap lifts the value one level, and it cannot go higher than the root. A complete tree of `n` values has about `log₂ n` levels, and unlike a binary search tree it can never grow into a line, because the shape rule forbids it. A million values means 20 levels, so at most 19 swaps.
 
 ```quiz
 Q: A heap holds 1,000 values and you add one more, at index 1000. What is the largest number of swaps the add can take?
@@ -129,7 +123,7 @@ Why: The parents of index 1000 are 499, 249, 124, 61, 30, 14, 6, 2 and 0. That i
 
 ## Removing The Smallest: Sift Down
 
-The smallest value is at the root, so taking it leaves a hole at the top. The shape rule says the slot that has to disappear is the last one. So move the last value into the root, then repair the order going down: compare it with its children, swap it with the **smaller** child, and repeat. This is **sift down**. Remove `1` from the heap you just made.
+Looking at the smallest value without removing it is called **peek**, and it is one read of index 0: `O(1)`. Removing it takes more care. The smallest value is at the root, so taking it leaves a hole at the top. The shape rule says the slot that has to disappear is the last one. So move the last value into the root, then repair the order going down: compare it with its children, swap it with the **smaller** child, and repeat. This is **sift down**. Remove `1` from the heap you just made.
 
 ```cells
 values: 9 2 3 5 7 8 4 _
@@ -148,13 +142,7 @@ note: The children of index 0 are 2 and 3. The smaller is 2, and 2 < 9, so they 
 values: 2 5 3 9 7 8 4 _
 highlight: 3
 done: 1
-note: The children of index 1 are 5 and 7. The smaller is 5, and 5 < 9, so they swap.
-```
-
-```cells
-values: 2 5 3 9 7 8 4 _
-done: 3
-note: The children of index 3 would be at 7 and 8, past the end. 9 is a leaf, so it stops: done in 2 swaps.
+note: The children of index 1 are 5 and 7. The smaller is 5, and 5 < 9, so they swap. Now 9 is at index 3, and its children would be at 7 and 8, past the end. It is a leaf: done in 2 swaps.
 ```
 
 ```quiz
@@ -166,8 +154,6 @@ Q: 9 is at the root with children 2 and 3. Suppose you swap it with 3, the large
   Why not: 9 would carry on sifting down the right side without any problem. The damage is at the top, where 3 now sits above 2.
 Why: Whichever child moves up becomes the parent of the other child. Only the smaller of the two is guaranteed to be no bigger than both.
 ```
-
-Looking at the smallest value without removing it is called **peek**, and it is one read of index 0: `O(1)`.
 
 > **Key idea:** A heap promises very little: each parent is no bigger than its children. Because the promise is so small, one change can only break it along one path between the root and a leaf, and that path is about `log₂ n` long. A sorted array promises far more, and pays `O(n)` on every insert to keep its word.
 
@@ -182,9 +168,7 @@ Push a value smaller than everything in the heap and count the swaps. Push a lar
 
 Say you are handed an array of `n` values in any order. You could push them into an empty heap one by one, which is `n` pushes at `O(log n)` each. There is a faster way that needs no second array.
 
-Any array already has the right shape: read it as a tree and it is complete. Only the order is wrong. So fix the order from the bottom up: sift down every value that has a child, starting at the last parent (index `n // 2 - 1`) and working back to index 0. Type `9 4 7 1 8 2` into the demo above and press "Build heap": four swaps later the array is `[1, 4, 2, 9, 8, 7]`, a heap.
-
-This costs `O(n)` in total, not `O(n log n)`. The deep dive below shows where the saving comes from.
+Any array already has the right shape: read it as a tree and it is complete. Only the order is wrong. So fix the order from the bottom up: sift down every value that has a child, starting at the last parent (index `n // 2 - 1`) and working back to index 0. Type `9 4 7 1 8 2` into the demo above and press "Build heap": four swaps later the array is `[1, 4, 2, 9, 8, 7]`, a heap. This costs `O(n)` in total, not `O(n log n)`, and the deep dive below shows where the saving comes from.
 
 ## What Heaps Are Used For
 
@@ -209,12 +193,7 @@ This costs `O(n)` in total, not `O(n log n)`. The deep dive below shows where th
 
 ```deep-dive
 title: Deep dive: why building a heap costs O(n), not O(n log n)
-Count how far each value can fall when you build a heap of 15 values, which is four full levels.
-
-- The bottom level has 8 values. They are leaves, so they move 0 levels.
-- The level above has 4 values. Each can fall at most 1 level: 4 swaps.
-- The next has 2 values, each falling at most 2 levels: 4 swaps.
-- The root can fall 3 levels: 3 swaps.
+Count how far each value can fall when you build a heap of 15 values, which is four full levels. The bottom level has 8 values; they are leaves, so they move 0 levels. The level above has 4 values, and each can fall at most 1 level: 4 swaps. The next has 2 values that can fall 2 levels each: 4 swaps. The root can fall 3 levels: 3 swaps.
 
 That is at most 4 + 4 + 3 = **11 swaps for 15 values**. The pattern holds at any size: half the values are leaves and cost nothing, a quarter cost at most one swap, an eighth at most two. The long falls belong to the few values near the top, and the total always stays below `n`.
 
