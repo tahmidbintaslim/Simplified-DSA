@@ -66,7 +66,7 @@ function endMark(root, { lang = 'en' } = {}) {
     </svg>
     <div class="widget-actions" role="group" aria-label="${w.query}">
       <span class="end-mark-label">${w.query}</span>
-      ${queries.map((q) => `<button type="button" class="demo-button" data-query="${q}">${q}</button>`).join('')}
+      ${queries.map((q) => `<button type="button" class="demo-button end-mark-query" data-query="${q}">${q}</button>`).join('')}
     </div>
     <label class="end-mark-switch"><input type="checkbox" /> ${w.bug}</label>
     <p class="end-mark-verdict"></p>
