@@ -27,7 +27,7 @@ const WORDS = {
     fixed: (dropped, text) => `Dropped "${dropped}". "${text}" is clean again. The left edge did not go back to the start: it only ever moves right.`,
     blockedGrow: (letter) => `Not yet: there are still two "${letter}" inside. Shrink from the left first.`,
     blockedShrink: 'The window has no repeats, so there is no reason to shrink it. Take the next letter.',
-    done: (n, left, best, text) => `Done. ${n} letters entered and ${left} left: ${n + left} edge moves for ${n} letters, never more than 2 × ${n}. Longest clean stretch: "${text}", ${best} letters.`,
+    done: (n, left, best, text) => `Done. ${n} letters entered and ${left} were dropped: ${n + left} edge moves for ${n} letters, never more than 2 × ${n}. Longest clean stretch: "${text}", ${best} letters.`,
   },
   bn: {
     goal: 'কোনো অক্ষর দুবার নেই, এমন সবচেয়ে লম্বা অংশটা খোঁজো। উইন্ডোর দুই মাথাই তুমি চালাবে।',

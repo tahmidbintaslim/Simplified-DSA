@@ -16,10 +16,10 @@
    */
   color-scheme: light;
 
-  --font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-geist), "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-geist), "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono Variable", "Anek Bangla Variable", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --font-ui: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: var(--font-geist), "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --page: #ffffff;
   --surface: #f8fafd;
@@ -4585,9 +4585,9 @@ input:focus-visible,
 }
 
 :lang(en) {
-  --font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-ui: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: var(--font-geist), "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-geist), "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: var(--font-geist), "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* font-family inherits as a resolved value, so re-read the variables where the language changes. */
@@ -6079,4 +6079,25 @@ input:focus-visible,
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+@media (max-width: 760px) {
+  /* Four section links must fit a 360px phone without scrolling. */
+  .topnav { gap: 0; }
+  .topnav a:not([data-home]),
+  .topnav a { padding: 0 9px; font-size: 0.88rem; }
+}
+
+/*
+ * The Bengali glyphs of Anek Bangla from a fixed URL, so Bangla pages can
+ * preload them (see app/layout.js). Same family and range as the packaged
+ * rule; declared later, so this one is used and the file is fetched once.
+ */
+@font-face {
+  font-family: "Anek Bangla Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/anek-bangla-bengali.woff2") format("woff2-variations");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }

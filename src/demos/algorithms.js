@@ -215,7 +215,7 @@ export const sortingAlgorithms = {
     code: [
       'mergeSort(lo, hi):',
       '  if lo >= hi: return',
-      '  mid = (lo + hi) / 2',
+      '  mid = (lo + hi) // 2',
       '  mergeSort(lo, mid); mergeSort(mid+1, hi)',
       '  merge: keep taking the smaller front value',
     ],
@@ -310,7 +310,7 @@ const GRID_WORDS = {
   bn: {
     queue: 'কিউ', stack: 'স্ট্যাক',
     goal: (v, p) => `${v}টি ঘর ঘোরার পর লক্ষ্যে পৌঁছানো গেল। পথের দৈর্ঘ্য: ${p} ধাপ।`,
-    visit: (r, c, list, waiting) => `(${r}, ${c}) ঘরে যাও। এর না-দেখা প্রতিবেশীদের ${list}-এ রাখো: ${waiting}টি অপেক্ষায়।`,
+    visit: (r, c, list, waiting, bfs) => `(${r}, ${c}) ঘরে যাও। এর ${bfs ? 'চিহ্নহীন' : 'ভিজিট না হওয়া'} প্রতিবেশীদের ${list}-এ রাখো: ${waiting}টি অপেক্ষায়।`,
     blocked: 'লক্ষ্যে পৌঁছানো যাবে না: দেয়াল সব পথ আটকে রেখেছে।',
   },
 };

@@ -2,7 +2,7 @@
 
 Big O is a way to talk about growth. It answers one question: when the input gets bigger, how fast does the work grow? It is the shared language every algorithm lesson (and every coding interview) uses. By the end of this lesson you will be able to look at a loop and name its growth shape, and explain why `100 × n` steps and `n` steps get the same label while `n × n` does not.
 
-> **Analogy:** Three jobs in a crowded room. Looking at their name tag takes the same time in any crowd (constant). Asking every person in the room takes longer as the room fills (linear). Introducing every person to every other person explodes as the room fills (quadratic).
+> **Analogy:** Three jobs in a crowded room. Reading one person's name tag takes the same time in any crowd (constant). Asking every person in the room takes longer as the room fills (linear). Introducing every person to every other person explodes as the room fills (quadratic).
 
 ## The Core Idea
 
@@ -70,7 +70,7 @@ Drag `n` and watch the bars. They share one scale, so the slow shapes take over 
 ```
 
 ```quiz
-Q: A function with a loop inside a loop takes about 1 second on 1,000 items. Roughly how long will it take on 10,000 items?
+Q: A function does `O(n²)` work: it has a loop inside a loop over the same items. It takes about 1 second on 1,000 items. Roughly how long will it take on 10,000 items?
 - About 10 seconds
   Why not: That would be linear growth: 10 times the items, 10 times the work. A loop inside a loop multiplies the two, so the growth is squared.
 * About 100 seconds
@@ -182,7 +182,7 @@ The two often trade against each other. Remembering what you have already seen i
 title: Deep dive: is Big O the same as "worst case"?
 Not quite; they answer two different questions.
 
-**Big O is an upper bound on growth.** Saying "the work is `O(n)`" means: past some input size, the work is never more than some fixed constant times `n`. You saw both ideas in the widget. A's work was exactly 100 × n at every size, so its constant was its steps per item. And "past some input size" is why small inputs do not count: below the crossover B was ahead, and Big O ignores that stretch.
+**Big O is an upper bound on growth.** Saying "the work is `O(n)`" means: past some input size, the work is never more than some fixed constant times `n`. You saw both ideas in the widget. At the starting setting, A's work was exactly 100 × n at every size, so its constant was its steps per item. And "past some input size" is why small inputs do not count: below the crossover B was ahead, and Big O ignores that stretch.
 
 **Best, worst and average case say which input you are talking about.** Take the scan from the top of this lesson. Best case, the value is in the first slot: 1 check. Worst case, it is last or missing: `n` checks. On average, when the value is equally likely to be anywhere, about `n / 2` checks, which is still `O(n)` once the constant is dropped.
 
