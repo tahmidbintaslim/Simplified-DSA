@@ -1,0 +1,117 @@
+/* ---------- Dynamic programming widget: call tree ---------- */
+
+.call-tree-bar {
+  margin-top: 12px;
+}
+
+.call-tree-n {
+  min-width: 4.5em;
+  color: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-align: center;
+}
+
+.call-tree-switch {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.call-tree-count {
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.call-tree-count strong {
+  display: inline-block;
+  color: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+}
+
+.call-tree-stage {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+  padding: 12px 8px;
+}
+
+.call-tree-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.call-tree-svg line {
+  stroke: var(--edge);
+  stroke-width: 1.2;
+  transition: opacity 260ms ease;
+}
+
+.call-tree-svg g {
+  transition: opacity 260ms ease;
+}
+
+.call-tree-svg circle {
+  fill: var(--raised);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  transition:
+    fill 220ms ease,
+    stroke 220ms ease;
+}
+
+.call-tree-svg text {
+  fill: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* Asked before: answered from memory. Dashed as well as teal, so it does not rely on colour. */
+.call-tree-svg .is-lookup circle {
+  fill: var(--done-fill);
+  stroke: var(--done);
+  stroke-dasharray: 3 2.5;
+}
+
+.call-tree-svg .is-lookup text {
+  fill: var(--on-done-fill);
+}
+
+.call-tree-svg .is-pruned {
+  opacity: 0.16;
+}
+
+.call-tree-svg .is-picked circle {
+  fill: var(--look-fill);
+  stroke: var(--look-line);
+  stroke-width: 2.5;
+}
+
+.call-tree-svg .is-picked text {
+  fill: var(--on-look);
+}
+
+.call-tree-pick {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.call-tree-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.call-tree-chip {
+  min-width: 2.4em;
+  font-family: var(--font-mono);
+}

@@ -662,3 +662,75 @@ test('every lesson mounts its teaching widgets in both languages, usable at phon
     }
   }
 });
+
+test('study panel: write code against tests, take the quiz, find practice problems', async () => {
+  const { page, errors } = await open('/data-structures/arrays-and-strings', { width: 1500 });
+  // Docked on a wide screen: the tabs are there without opening anything.
+  await page.click('#study-tab-code');
+  const editor = page.locator('#codelab-editor');
+  await page.click('.codelab-actions .is-primary');
+  await page.waitForSelector('.codelab-output .codelab-bad');
+  // A loop that never ends is stopped instead of freezing the page.
+  await editor.fill('function nope() { while (true) {} }\nwhile (true) {}');
+  await page.click('.codelab-actions .is-primary');
+  await page.waitForSelector('.codelab-output .codelab-bad', { timeout: 6000 });
+  assert.match(await page.textContent('.codelab-output'), /2 seconds/);
+  // The reference solution passes every test.
+  await page.click('.codelab-actions button:has-text("Show a solution")');
+  await editor.fill(await page.textContent('.codelab-solution'));
+  await page.click('.codelab-actions .is-primary');
+  await page.waitForSelector('.codelab-good');
+  assert.equal(await page.locator('.codelab-tests .is-bad').count(), 0);
+  // The code is still there after a reload.
+  await page.reload();
+  await page.click('#study-tab-code');
+  assert.match(await editor.inputValue(), /return|=>/);
+
+  await page.click('#study-tab-quiz');
+  await page.locator('.study-pane [data-quiz-option="true"]').click();
+  assert.equal(await page.locator('.study-pane .quiz-option.is-right').count(), 1);
+  await page.click('#study-tab-practice');
+  assert.ok((await page.locator('.study-pane .problem-list a').count()) >= 5);
+  assert.match(await page.getAttribute('.study-pane .problem-list a', 'rel'), /noopener/);
+  assert.deepEqual(errors, []);
+  await page.close();
+
+  // On a phone the panel is a slide-over opened from the launcher, closed with Escape.
+  const phone = await open('/data-structures/arrays-and-strings', { width: 390 });
+  assert.equal(await phone.page.locator('.study-panel').isVisible(), false);
+  await phone.page.click('.study-launcher button >> nth=0');
+  await phone.page.waitForSelector('.study-panel.is-open #codelab-editor');
+  await phone.page.keyboard.press('Escape');
+  await phone.page.waitForSelector('.study-panel:not(.is-open)');
+  assert.deepEqual(phone.errors, []);
+  await phone.page.close();
+});
+
+test('section exam: no feedback until the end, then a score and a review', async () => {
+  const { page, errors } = await open('/exams/patterns');
+  await page.click('button:has-text("Start the exam")');
+  const total = Number((await page.textContent('.exam-bar')).match(/of (\d+)/)[1]);
+  for (let i = 0; i < total; i++) {
+    await page.locator('.exam-question [data-pick]').first().click();
+    assert.equal(await page.locator('.exam-question .is-right, .exam-question .is-wrong').count(), 0, 'no answer is revealed during the exam');
+    await page.locator('.home-actions .is-primary').click();
+  }
+  assert.match(await page.textContent('.quiz-score-number'), new RegExp(`of ${total} right`));
+  assert.equal(await page.locator('.exam-review > li').count(), total);
+  assert.equal(await page.locator('.exam-review .quiz-option.is-right').count(), total);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('header links work: Course map scrolls to the map, Practice lists sites and problems', async () => {
+  const { page, errors } = await open('/simulators', { signedOut: true });
+  await page.click('.topnav a:has-text("Course map")');
+  await page.waitForURL(/\/en#course-map$/);
+  await page.waitForFunction(() => scrollY > 400);
+  await page.click('.topnav a:has-text("Practice")');
+  await page.waitForSelector('.site-card');
+  assert.ok((await page.locator('.site-card').count()) >= 12);
+  assert.ok((await page.locator('.practice-lesson').count()) >= 13);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

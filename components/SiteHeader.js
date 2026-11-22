@@ -18,10 +18,11 @@ export default function SiteHeader({ lang }) {
           <span>Simplified DSA</span>
         </Link>
         <nav className="topnav" aria-label="Site">
-          <Link href={`/${lang}`}>{t.courseMap}</Link>
+          <Link href={`/${lang}#course-map`}>{t.courseMap}</Link>
           <Link href={lessonPath(lang, first.id, first.lessons[0].id)}>{t.lessons}</Link>
           <Link href={`/${lang}/simulators`}>{t.simulators.nav}</Link>
           <Link href={`/${lang}/quizzes`}>{t.quizzes.nav}</Link>
+          <Link href={`/${lang}/practice`}>{t.practice.nav}</Link>
         </nav>
         <div className="topbar-actions">
           <SearchDialog lang={lang} items={searchItems(lang)} />

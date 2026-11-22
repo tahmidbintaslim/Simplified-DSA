@@ -1,0 +1,60 @@
+/* ---------- Heaps demo: one heap, drawn as a tree and as an array ---------- */
+
+.heap-stage {
+  display: grid;
+  gap: 14px;
+}
+
+.heap-svg {
+  max-width: 440px;
+  overflow: visible;
+}
+
+/* Soft gold: the parent or children the moving value is checked against. */
+.heap-node.is-mid circle {
+  fill: var(--look-soft);
+  stroke: var(--look);
+}
+
+.heap-node.is-moved circle {
+  fill: var(--done-fill);
+  stroke: var(--done);
+}
+
+/* The array index of each tree position, so the two pictures can be matched. */
+.heap-slot {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.heap-row {
+  min-height: 62px;
+  margin: 0 auto;
+}
+
+.heap-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.heap-row > [data-key] ~ .heap-empty {
+  display: none;
+}
+
+.heap-out {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.heap-out[hidden] {
+  display: none;
+}
+
+.heap-status:empty {
+  display: none;
+}

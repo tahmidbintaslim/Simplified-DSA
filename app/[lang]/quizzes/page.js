@@ -24,7 +24,10 @@ export default async function QuizzesPage({ params }) {
       </header>
       {course(lang).map((section) => (
         <section key={section.id} className="hub-section" aria-labelledby={`q-${section.id}`}>
-          <h2 id={`q-${section.id}`}>{section.title}</h2>
+          <div className="hub-section-head">
+            <h2 id={`q-${section.id}`}>{section.title}</h2>
+            <Link className="demo-button" href={`/${lang}/exams/${section.id}`}>{dict(lang).exam.cta}</Link>
+          </div>
           <ul className="hub-grid">
             {section.lessons.map((lesson) => {
               const n = lessonQuizzes(lang, section.id, lesson.id).quizzes.length;
