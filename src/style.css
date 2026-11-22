@@ -6239,11 +6239,11 @@ input:focus-visible,
   text-decoration: none;
 }
 
-/* Wide screens: the panel sits in the page, always open. */
-@media (min-width: 1400px) {
+/* Laptops and up: the panel sits in the page, always open. */
+@media (min-width: 1200px) {
   .lesson-layout {
-    grid-template-columns: minmax(0, 720px) minmax(340px, 420px);
-    gap: 40px;
+    grid-template-columns: minmax(0, 720px) clamp(340px, 30vw, 420px);
+    gap: clamp(24px, 2.4vw, 40px);
   }
 
   .study-panel {

@@ -31,7 +31,7 @@ const WORDS = {
     kept: (n, calls, all) => `মনে রাখলে: ${all}টির বদলে ${calls}টি কল। ড্যাশ দেওয়া বৃত্ত মানে আগেই করা প্রশ্ন: একবার দেখে নেওয়া, আর তার নিচের ফ্যাকাশে কলগুলো আর হয়ই না।`,
     askedPlain: (k, times, each) => `ways(${k}) জিজ্ঞেস করা হয়েছে ${times} বার, আর প্রতিবারই গোড়া থেকে হিসাব করা হয়েছে${each > 1 ? ` (প্রতিবার ${each}টি কল)` : ''}।`,
     askedKept: (k, hits, gone) => `ways(${k}) হিসাব করা হয়েছে একবারই।${hits ? ` পরের ${hits} বার শুধু লিখে রাখা উত্তরটা দেখে নেওয়া।` : ''}${gone ? ` আরও ${gone} বার প্রশ্নটা ওঠেইনি, কারণ ওপরের কলের উত্তর আগেই জানা ছিল।` : ''}`,
-    askedBase: (k, times) => `ways(${k}) একটা base case: সাথে সাথেই উত্তর দেয় 1। এটা জিজ্ঞেস করা হয়েছে ${times} বার।`,
+    askedBase: (k, times) => `ways(${k}) একটা বেস কেস: সাথে সাথেই উত্তর দেয় 1। এটা জিজ্ঞেস করা হয়েছে ${times} বার।`,
   },
 };
 
@@ -93,7 +93,7 @@ function callTreeWidget(root, { lang = 'en' } = {}) {
     svg.innerHTML = `${lines.join('')}${nodes.map((node, i) => `<g data-node="${i}" transform="translate(${node.x} ${node.y})"><circle r="${R}" /><text dy="0.35em">${node.n}</text></g>`).join('')}`;
     chips.innerHTML = Array.from({ length: n + 1 }, (_, k) => `<button type="button" class="demo-button call-tree-chip" data-pick="${k}" aria-pressed="false">${k}</button>`).join('');
     label.textContent = w.steps(n);
-    less.disabled = n <= 3;
+    less.disabled = n <= 4;
     more.disabled = n >= 6;
   };
 
@@ -121,7 +121,7 @@ function callTreeWidget(root, { lang = 'en' } = {}) {
     const act = event.target.closest('[data-act]')?.dataset.act;
     const chip = event.target.closest('[data-pick]');
     if (act) {
-      n = Math.min(6, Math.max(3, n + (act === 'more' ? 1 : -1)));
+      n = Math.min(6, Math.max(4, n + (act === 'more' ? 1 : -1)));
       picked = null;
       build();
     } else if (chip) {

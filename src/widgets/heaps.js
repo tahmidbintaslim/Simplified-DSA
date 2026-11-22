@@ -12,9 +12,8 @@ const play = (el, keyframes, options = SPRING) => !reduceMotion() && el && anima
 const WORDS = {
   en: {
     goal: 'Click any cell, or walk with the buttons. The tree and the array are the same ten values: watch where the parent and the children land in each.',
-    array: 'The array',
+    array: 'The array. The brackets under it mark tree levels 0 to 3.',
     tree: 'The same values as a tree',
-    level: (d) => `level ${d}`,
     pick: (i, v) => `index ${i}, value ${v}`,
     up: 'Go to parent',
     left: 'Go to left child',
@@ -31,9 +30,8 @@ const WORDS = {
   },
   bn: {
     goal: 'যেকোনো ঘরে ক্লিক করো, অথবা বোতাম দিয়ে হাঁটো। ট্রি আর অ্যারে একই দশটি মান: দেখো parent আর সন্তানেরা দুই ছবিতে কোথায় পড়ে।',
-    array: 'অ্যারে',
+    array: 'অ্যারে। নিচের বন্ধনীগুলো ট্রির 0 থেকে 3 নম্বর লেভেল দেখাচ্ছে।',
     tree: 'একই মানগুলো ট্রি হিসেবে',
-    level: (d) => `লেভেল ${d}`,
     pick: (i, v) => `ইনডেক্স ${i}, মান ${v}`,
     up: 'parent-এ যাও',
     left: 'বাম সন্তানে যাও',
@@ -74,7 +72,7 @@ function heapIndex(root, { lang = 'en' } = {}) {
     <p class="heap-index-label">${w.array}</p>
     <div class="heap-index-row" role="group" aria-label="${w.array}">
       ${heap.map((value, k) => `<button type="button" class="heap-index-cell" data-index="${k}" aria-label="${w.pick(k, value)}"><span>${value}</span><small>${k}</small></button>`).join('')}
-      ${[1, 2, 4, 3].map((span, d) => `<span class="heap-index-level" style="grid-column: span ${span}">${w.level(d)}</span>`).join('')}
+      ${[1, 2, 4, 3].map((span, d) => `<span class="heap-index-level" style="grid-column: span ${span}" aria-hidden="true">${d}</span>`).join('')}
     </div>
     <dl class="heap-index-math"></dl>
     <div class="widget-actions">

@@ -99,3 +99,8 @@
 .trie-results {
   min-height: 1.5em;
 }
+
+.demo-hint.trie-stored,
+.demo-hint.trie-results {
+  margin: 10px 0 0;
+}

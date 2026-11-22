@@ -258,7 +258,6 @@ function mountDpTable(root, { lang = 'en' } = {}) {
   let walls = [];
   let frames = [];
   let cells = [];
-  let byLearner = false; // the first load does not count toward missions
   let wasLast = false;
 
   root.innerHTML = `
@@ -303,9 +302,9 @@ function mountDpTable(root, { lang = 'en' } = {}) {
       el.setAttribute('aria-label', w.cell(at[0], at[1], wall ? w.blocked : value ?? w.empty));
       if (same(frame.cell, at) && !reduceMotion()) animate(el.querySelector('.array-value'), { scale: [1.25, 1] }, SPRING);
     });
-    // Tell missions when the learner has filled the whole table.
+    // Tell missions when the learner has filled the whole table. A fresh load shows frame 0, never the last.
     const last = frame === frames.at(-1);
-    if (last && !wasLast && byLearner) {
+    if (last && !wasLast) {
       const answer = frame.vars.answer;
       root.dispatchEvent(new CustomEvent('demo-op', { bubbles: true, detail: {
         op: 'filled', problem, answer, walls: walls.length,
@@ -370,7 +369,6 @@ function mountDpTable(root, { lang = 'en' } = {}) {
   root.addEventListener('change', (event) => {
     const field = event.target.dataset.field;
     if (!field) return;
-    byLearner = true;
     if (field === 'problem') {
       choose(select.value);
       root.dispatchEvent(new CustomEvent('demo-op', { bubbles: true, detail: { op: 'problem', problem } }));
@@ -379,7 +377,6 @@ function mountDpTable(root, { lang = 'en' } = {}) {
 
   root.addEventListener('click', (event) => {
     if (event.target.closest('[data-op="fill"]')) {
-      byLearner = true;
       if (readFields()) load();
       return;
     }
@@ -388,7 +385,6 @@ function mountDpTable(root, { lang = 'en' } = {}) {
     if (!cell || problem !== 'grid' || cell.classList.contains('is-pickable')) return;
     const key = `${cell.dataset.r},${cell.dataset.c}`;
     if (key === '0,0') return;
-    byLearner = true;
     walls = walls.includes(key) ? walls.filter((wall) => wall !== key) : [...walls, key];
     reload();
   });

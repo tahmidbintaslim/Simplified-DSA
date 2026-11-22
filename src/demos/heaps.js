@@ -67,9 +67,9 @@ const HEAP_WORDS = {
     swaps: (k) => `${k}টি অদলবদল`,
     append: (v, i) => `${v}-কে বসাও প্রথম খালি ঘরে, ইনডেক্স ${i}-এ। ট্রির আকার ঠিকই থাকল। ভাঙতে পারে শুধু ক্রমটা, তাও শুধু এর ওপরের পথটুকুতে।`,
     upSwap: (v, pv, i, p) => `ইনডেক্স ${i}-এর parent হলো ইনডেক্স (${i} - 1) // 2 = ${p}। ${v} < ${pv}, মানে সন্তান তার parent-এর চেয়ে ছোট: অদলবদল করো।`,
-    upStop: (v, pv, i, p, k, s) => `ইনডেক্স ${i}-এর parent হলো ইনডেক্স ${p}। ${pv} ≤ ${v}: parent বড় নয়, তাই ক্রম ঠিক আছে। ${s}-এ কাজ শেষ।`,
+    upStop: (v, pv, i, p, k, s) => `ইনডেক্স ${i}-এর parent হলো ইনডেক্স ${p}। ${pv} ≤ ${v}: parent বড় নয়, তাই ক্রম ঠিক আছে। কাজ শেষ, লাগল ${s}।`,
     swapped: (v, i, other, j) => `${v} এখন ইনডেক্স ${i}-এ, আর ${other} ইনডেক্স ${j}-এ। আর কিছুই সরেনি।`,
-    atRoot: (v, s) => `${v} এখন ইনডেক্স 0-তে, মানে root-এ। এর ওপরে তুলনা করার মতো কেউ নেই। ${s}-এ কাজ শেষ: প্রতি লেভেলে বড়জোর একটা।`,
+    atRoot: (v, s) => `${v} এখন ইনডেক্স 0-তে, মানে root-এ। এর ওপরে তুলনা করার মতো কেউ নেই। কাজ শেষ, লাগল ${s}: প্রতি লেভেলে বড়জোর একটা।`,
     empty: 'হিপ খালি: সরানোর মতো কিছু নেই।',
     take: (v) => `সবচেয়ে ছোট মানটা সবসময় ইনডেক্স 0-তে থাকে। ${v}-কে বের করে নাও। root-এ একটা ফাঁকা জায়গা রইল।`,
     lastOne: (v) => `${v}-ই ছিল একমাত্র মান। হিপ এখন খালি।`,
@@ -84,7 +84,7 @@ const HEAP_WORDS = {
     peekEmpty: 'হিপ খালি: ইনডেক্স 0-তে কিছু নেই।',
     buildTiny: '2টির কম মান: এটা আগে থেকেই হিপ।',
     buildStart: (first, last, p) => `অ্যারেটা যেমন আছে তেমনই নিয়ে শুরু করো। ইনডেক্স ${first} থেকে ${last} হলো leaf, তাদের নিচে ঠিক করার কিছু নেই। শেষ parent, ইনডেক্স ${p} থেকে পেছনের দিকে এগোও।`,
-    buildDone: (n, s) => `${n}টি মানের হিপ তৈরি হলো ${s}-এ। সংখ্যাটা n-এর চেয়ে কম, কারণ বেশির ভাগ মান থাকে নিচের দিকে আর প্রায় নড়েই না: O(n)।`,
+    buildDone: (n, s) => `${n}টি মানের হিপ তৈরি হলো, লাগল ${s}। সংখ্যাটা n-এর চেয়ে কম, কারণ বেশির ভাগ মান থাকে নিচের দিকে আর প্রায় নড়েই না: O(n)।`,
   },
 };
 
@@ -237,11 +237,11 @@ function mountHeap(root, { lang = 'en' } = {}) {
     </div>
     <div class="demo-stage heap-stage">
       <svg class="bst-svg heap-svg" role="img" aria-label="${w.aria}"><g class="bst-edges"></g><g class="heap-slots"></g><g class="bst-nodes"></g></svg>
-      <div class="array-row heap-row" role="group" aria-label="${w.rowAria}"><span class="heap-empty">${w.emptyRow}</span></div>
+      <div class="heap-scroll"><div class="array-row heap-row" role="group" aria-label="${w.rowAria}"><span class="heap-empty">${w.emptyRow}</span></div></div>
     </div>
     <ul class="demo-legend" aria-label="${w.colourKey}">
       <li><span class="swatch swatch-hit" aria-hidden="true"></span>${w.keyActive}</li>
-      <li><span class="swatch swatch-mid" aria-hidden="true"></span>${w.keyCompare}</li>
+      <li><span class="swatch heap-swatch-compare" aria-hidden="true"></span>${w.keyCompare}</li>
       <li><span class="swatch swatch-moved" aria-hidden="true"></span>${w.keyMoved}</li>
     </ul>
     <p class="heap-out" hidden></p>
@@ -253,6 +253,7 @@ function mountHeap(root, { lang = 'en' } = {}) {
   const slotLayer = svg.querySelector('.heap-slots');
   const nodeLayer = svg.querySelector('.bst-nodes');
   const row = root.querySelector('.heap-row');
+  const scroller = root.querySelector('.heap-scroll');
   const outLine = root.querySelector('.heap-out');
   const status = root.querySelector('.heap-status');
   const valueInput = root.querySelector('[data-field="value"]');
@@ -262,8 +263,11 @@ function mountHeap(root, { lang = 'en' } = {}) {
 
   const draw = ({ values: shown, active, compare, moved, swap }) => {
     const keys = keyer(shown);
-    const state = (i) => (i === active ? 'is-hit' : compare.includes(i) ? 'is-mid' : moved.includes(i) ? 'is-moved' : '');
+    const state = (i) => (i === active ? 'is-hit' : compare.includes(i) ? 'is-compare' : moved.includes(i) ? 'is-moved' : '');
     patchRow(row, shown.map((value, i) => ({ key: keys[i], className: `array-cell ${state(i)}`, html: cellHtml(value, i) })));
+    // On a phone the array scrolls sideways under the tree: keep the moving value in view.
+    const cell = row.children[active];
+    if (cell?.dataset.key) scroller.scrollLeft = cell.offsetLeft - scroller.clientWidth / 2 + cell.offsetWidth / 2;
 
     const levels = Math.max(3, Math.floor(Math.log2(Math.max(1, shown.length))) + 1);
     svg.setAttribute('viewBox', `0 0 ${WIDTH} ${levels * LEVEL}`);

@@ -2,7 +2,14 @@
 
 .heap-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+}
+
+/* The tree always fits the stage; only a long array scrolls sideways. */
+.heap-scroll {
+  position: relative;
+  overflow-x: auto;
 }
 
 .heap-svg {
@@ -10,10 +17,18 @@
   overflow: visible;
 }
 
-/* Soft gold: the parent or children the moving value is checked against. */
-.heap-node.is-mid circle {
-  fill: var(--look-soft);
-  stroke: var(--look);
+/* Dashed accent: the parent or children the moving value is checked against. */
+.heap-node.is-compare circle {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-dasharray: 4 3;
+}
+
+.heap-row .is-compare > .array-value,
+.swatch.heap-swatch-compare {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .heap-node.is-moved circle {
