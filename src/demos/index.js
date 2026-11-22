@@ -98,7 +98,7 @@ const ARRAY_UI = {
     appended: (v, i) => `Appended ${v} at index ${i}. Nothing moved: O(1).`,
     moved: (m) => `${m} value${m === 1 ? '' : 's'} moved.${m ? ' Step through to watch each one.' : ''}`,
     start: 'Pick an operation. Watch how many values have to move.',
-    hint: 'Read and Append move nothing. Insert and Delete shift every value after i.',
+    hint: 'Read and Append move nothing. Insert shifts the value at i and every value after it. Delete shifts every value after i.',
     kept: 'The demo still shows the previous values.',
   },
   bn: {
@@ -110,7 +110,7 @@ const ARRAY_UI = {
     appended: (v, i) => `ইনডেক্স ${i}-এ ${v} যোগ হলো। কিছুই সরেনি: O(1)।`,
     moved: (m) => `${m}টি মান সরেছে।${m ? ' প্রতিটি ধাপে ধাপে দেখো।' : ''}`,
     start: 'একটা কাজ বেছে নাও। দেখো কয়টি মান সরাতে হয়।',
-    hint: 'পড়া আর শেষে যোগ করায় কিছু সরে না। যোগ আর মোছায় i-এর পরের সব মান সরে।',
+    hint: 'পড়া আর শেষে যোগ করায় কিছু সরে না। যোগ করলে i-এর মান আর তার পরের সব মান সরে। মুছলে i-এর পরের সব মান সরে।',
     kept: 'ডেমোতে আগের মানগুলোই দেখানো হচ্ছে।',
   },
 };
@@ -203,7 +203,7 @@ const LIST_UI = {
     headDone: (v) => `New node ${v} points at the old head, and head now points at ${v}. Two pointers written, nothing shifted: O(1).`,
     tailDone: (walked, v) => `Walked ${walked} node${walked === 1 ? '' : 's'} to find the end, then linked ${v}: O(n). (Keeping a tail pointer makes this O(1).)`,
     missing: (n, v) => `Walked all ${n} nodes: ${v} is not in the list. Search is O(n), there is no index to jump to.`,
-    found: (v, i) => `Walked past ${i} node${i === 1 ? '' : 's'} and found ${v} at the next one. A list cannot jump there: O(n).`,
+    found: (v, i) => (i === 0 ? `${v} is at the head, the first node checked. Any other position is a walk: search is O(n).` : `Walked past ${i} node${i === 1 ? '' : 's'} and found ${v} at the next one. A list cannot jump there: O(n).`),
     removed: (v) => `Walked to ${v}, then pointed the previous node past it. Unlinking is O(1); finding it was O(n).`,
     removedHead: (v) => `${v} was the head, so head now points at the next node. No walk: O(1).`,
   },
@@ -214,7 +214,7 @@ const LIST_UI = {
     headDone: (v) => `নতুন নোড ${v} পুরোনো head-এর দিকে দেখাচ্ছে, আর head এখন ${v}। লেখা হলো মাত্র দুটি পয়েন্টার, কিছুই সরেনি: O(1)।`,
     tailDone: (walked, v) => `শেষ মাথা খুঁজতে ${walked}টি নোড হাঁটতে হলো, তারপর ${v} জুড়ে দেওয়া হলো: O(n)। (একটা tail পয়েন্টার রাখলে এটাও O(1) হয়।)`,
     missing: (n, v) => `${n}টি নোডই হেঁটে দেখা হলো: ${v} লিস্টে নেই। খোঁজা O(n), লাফ দেওয়ার মতো কোনো ইনডেক্স নেই।`,
-    found: (v, i) => `${i}টি নোড পার হয়ে পরেরটাতেই ${v} পাওয়া গেল। লিস্ট সরাসরি সেখানে লাফ দিতে পারে না: O(n)।`,
+    found: (v, i) => (i === 0 ? `${v} আছে head-এই, প্রথম যে নোডটা দেখা হয়। অন্য যেকোনো অবস্থানে হেঁটে যেতে হয়: খোঁজা O(n)।` : `${i}টি নোড পার হয়ে পরেরটাতেই ${v} পাওয়া গেল। লিস্ট সরাসরি সেখানে লাফ দিতে পারে না: O(n)।`),
     removed: (v) => `${v} পর্যন্ত হেঁটে গিয়ে আগের নোডকে ওকে টপকে পরের নোডের দিকে দেখানো হলো। খুলে ফেলা O(1); খুঁজে পাওয়াটাই ছিল O(n)।`,
     removedHead: (v) => `${v} ছিল head, তাই head এখন পরের নোডকে দেখাচ্ছে। হাঁটতে হয়নি: O(1)।`,
   },
@@ -1152,8 +1152,8 @@ const PAIR_UI = {
     target: 'লক্ষ্য যোগফল', run: 'জোড়া খোঁজো', list: 'তোমার সাজানো তালিকা', use: 'এই তালিকা নাও', placeholder: 'যেমন 2 5 9 12 20',
     keyMid: 'L আর R, যাদের যোগ করা হচ্ছে', keyFound: 'জোড়াটা', keyOut: 'চিরতরে বাদ', keyRange: 'এখনও সম্ভব (L..R)',
     question: (a, b, t) => `${a} + ${b} = ${a + b}, লক্ষ্য ${t}। কোন পয়েন্টার কোথায় সরবে?`,
-    left: 'যোগফল ছোট ছিল, তাই L ডানে সরে বড় মানের দিকে যায়।',
-    right: 'যোগফল বড় ছিল, তাই R বামে সরে ছোট মানের দিকে যায়।',
+    left: 'যোগফল বেশি ছোট ছিল, তাই L ডানে সরে বড় মানের দিকে যায়।',
+    right: 'যোগফল বেশি বড় ছিল, তাই R বামে সরে ছোট মানের দিকে যায়।',
     compare: (steps, checks) => `টু পয়েন্টার: ${steps} ধাপ। ব্রুট ফোর্সে ${checks}টি জোড়া দেখতে হতো।`,
   },
 };
@@ -1241,7 +1241,7 @@ const WINDOW_UI = {
     keyInside: 'inside the window', keyEntered: 'just entered', keyWindow: 'the window',
     question: (s, e) => `The window covers ${s}..${e}. Which value enters next?`,
     explain: (e, left) => `The window slides one to the right: add a[${e}], drop a[${left}].`,
-    compare: (k, total, brute) => `Sliding window: ${k} additions for the first window, then 2 per slide (${total} in total). Recomputing every window would make ${brute}.`,
+    compare: (k, total, brute) => `Sliding window: ${k} additions for the first window, then 2 per slide (${total} in total). Recomputing every window would take ${brute} additions.`,
     badK: (n) => `Choose k between 1 and ${n}.`,
   },
   bn: {
@@ -1347,7 +1347,7 @@ const FAST_SLOW_UI = {
     noLoop: 'কিছুই না (লুপ নেই)', node: (i, name) => `নোড ${i} (${name})`,
     question: (f) => `fast এখন নোড ${f}-এ। দুই ধাপ পরে কোথায় গিয়ে নামবে?`,
     explain: (from, to, round) => `fast নোড ${from} থেকে দুটো next পয়েন্টার ধরে ${round ? 'লুপ ঘুরে ' : ''}নোড ${to}-এ নামে।`,
-    status: (loopTo, n, steps) => `${loopTo >= 0 ? `নোড ${n - 1} ফিরে নোড ${loopTo}-কে দেখায়।` : ''}ফাস্ট ও স্লো: ${steps} ধাপ, মেমরি লাগে মাত্র দুটো পয়েন্টার। একটা "visited" সেট রাখলে ${n}টি পর্যন্ত নোড মনে রাখতে হতো।`,
+    status: (loopTo, n, steps) => `${loopTo >= 0 ? `নোড ${n - 1} ফিরে নোড ${loopTo}-কে দেখায়। ` : ''}ফাস্ট ও স্লো: ${steps} ধাপ, মেমরি লাগে মাত্র দুটো পয়েন্টার। একটা "visited" সেট রাখলে ${n}টি পর্যন্ত নোড মনে রাখতে হতো।`,
   },
 };
 

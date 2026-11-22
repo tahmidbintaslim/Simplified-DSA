@@ -115,13 +115,13 @@ values: a b c a b
 pointers: start=1 end=3
 done: 1 2 3
 dim: 0
-note: Drop the left "a". The window "bca" is fine again, and the left edge stays at index 1. It never goes back.
+note: Drop the left "a". The window "bca" is fine again, and the left edge is now at index 1. It never goes back.
 ```
 
 In code, that is a loop that grows the window, with another loop inside it that shrinks:
 
 ```text
-start = 0
+start = 0;  best = 0
 for end from 0 to n-1:          # grow: take one value
     add a[end] to the window
     while the rule is broken:   # shrink

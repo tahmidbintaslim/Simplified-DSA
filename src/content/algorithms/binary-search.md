@@ -60,7 +60,7 @@ Why: With lo=2 and hi=2, mid is 2 (value 14). 14 > 10, so hi = mid - 1 = 1. Now 
 
 ## Why It Is So Fast
 
-Here is the part that feels like a magic trick. Every check throws away **half** of what is left. Halving is brutal: drag the slider up to a million and count how few rows it takes to get down to one value.
+Here is the part that feels like a magic trick. Every check throws away **half** of what is left. Halving is brutal: the slider starts at a million, so count how few rows it takes to get down to one value. Then drag it down and see how little the count changes.
 
 ```widget
 halving

@@ -116,7 +116,7 @@ Step through the build, one running total at a time. Then change `l` and `r` and
 ## Other Shapes Of The Pattern
 
 - **Count instead of add:** prefix counts answer "how many vowels / ones / even numbers are in `a[l..r]`?" the same way.
-- **Subarray sum equals k:** walk once, keep each prefix total in a hash map, and ask "have I seen `total - k` before?". That counts every range adding up to `k` in `O(n)`.
+- **Subarray sum equals k:** walk once, keep a count of each prefix total in a hash map, and ask "how many times have I seen `total - k` before?". That counts every range adding up to `k` in `O(n)`.
 - **2D grids:** a prefix table over rows and columns answers "sum of this rectangle" with four lookups.
 
 ```quiz

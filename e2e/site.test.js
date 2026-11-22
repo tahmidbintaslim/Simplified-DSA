@@ -167,7 +167,7 @@ test('pattern demos compare against brute force and trace their pseudocode', asy
   await page.close();
 
   const window = await open('/patterns/sliding-window');
-  assert.match(await window.page.textContent('.sw-compare'), /\(13 in total\)\. Recomputing every window would make 18\./);
+  assert.match(await window.page.textContent('.sw-compare'), /\(13 in total\)\. Recomputing every window would take 18 additions\./);
   await window.page.click('[data-player="next"]');
   assert.match(await window.page.textContent('.demo-caption'), /add 1, drop 2\. Sum = 7/);
   await window.page.close();

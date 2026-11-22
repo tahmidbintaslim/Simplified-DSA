@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { headers } from 'next/headers';
 import { ClerkProvider } from '@clerk/nextjs';
 import { bnIN } from '@clerk/localizations';
+import localFont from 'next/font/local';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@fontsource-variable/anek-bangla';
@@ -32,14 +33,19 @@ export const metadata = {
   openGraph: { images: ['/og.png'] },
 };
 
+// Preloaded, with a fallback sized to match: without it the page reflowed when Geist arrived.
+const geist = localFont({ src: '../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', weight: '100 900', variable: '--font-geist' });
+
 export default async function RootLayout({ children }) {
   // proxy.js puts the page language on every request.
   const value = (await headers()).get('x-locale');
   const lang = isLocale(value) ? value : DEFAULT_LOCALE;
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} className={geist.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Bangla pages fetch their font early, so the text does not reflow when it arrives. */}
+        {lang === 'bn' ? <link rel="preload" href="/fonts/anek-bangla-bengali.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /> : null}
       </head>
       <body>
         <ClerkProvider localization={lang === 'bn' ? bnIN : undefined}>

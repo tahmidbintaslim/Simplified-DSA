@@ -147,13 +147,13 @@ Each variation spends a little extra memory to remove one walk.
 - **Doubly linked:** each node also points to the previous one. You can walk backwards, and you can remove a node you already hold in `O(1)`, because it knows its own neighbours.
 
 ```quiz
-Q: A singly linked list of 500 nodes keeps a head pointer and a tail pointer. How many nodes do you walk past to remove the last node?
+Q: A singly linked list of 500 nodes keeps a head pointer and a tail pointer. How many nodes do you visit to remove the last node?
 - 0, because the tail pointer is already there
   Why not: The tail pointer finds the last node, but removing it means changing the node before it, and nothing points backwards to that one.
 * 499
 - 250
   Why not: There is no shortcut to the middle or the end. The walk starts at the head and passes every node up to the new last one.
-Why: The node before the tail must become the new tail. The only way to reach it is from the head, past the 499 nodes that stay in the list.
+Why: The node before the tail must become the new tail. The only way to reach it is from the head, and it is node number 499, so the walk visits 499 nodes.
 ```
 
 > **When to use it:** You add and remove at the front a lot, or you remove nodes you already hold (a music playlist you reorder, a cache that drops the oldest item). If you mostly read by position, an array is faster.

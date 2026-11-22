@@ -115,13 +115,13 @@ values: a b c a b
 pointers: start=1 end=3
 done: 1 2 3
 dim: 0
-note: বামের "a" বাদ দাও। "bca" উইন্ডো আবার ঠিক, আর বাম মাথা থেকে গেল ইনডেক্স 1-এ। সে আর পেছনে ফেরে না।
+note: বামের "a" বাদ দাও। "bca" উইন্ডো আবার ঠিক, আর বাম মাথা এখন ইনডেক্স 1-এ। সে আর পেছনে ফেরে না।
 ```
 
 কোডে ব্যাপারটা এমন: একটা লুপ উইন্ডো বাড়ায়, আর তার ভেতরে আরেকটা লুপ ছোট করে:
 
 ```text
-start = 0
+start = 0;  best = 0
 for end from 0 to n-1:          # grow: take one value
     add a[end] to the window
     while the rule is broken:   # shrink
