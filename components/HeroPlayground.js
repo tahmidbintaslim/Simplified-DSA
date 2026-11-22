@@ -162,7 +162,7 @@ export default function HeroPlayground({ lang }) {
     <div className="playground">
       <div className="playground-tools" role="toolbar" aria-label={t.stage}>
         <button type="button" className="playground-tool" onClick={shuffle}><Icon name="shuffle" /> <span>{t.shuffle}</span></button>
-        <button type="button" className="playground-tool is-wand" onClick={solve} disabled={sorted && !auto}><Icon name="wand" /> <span>{t.solve}</span></button>
+        <button type="button" className="playground-tool is-wand" onClick={solve} disabled={sorted}><Icon name="wand" /> <span>{t.solve}</span></button>
       </div>
       <div ref={stage} className={`playground-stage ${sorted ? 'is-sorted' : ''}`} role="group" aria-label={t.stage}>
         {START.slice().sort().map((value) => {

@@ -93,7 +93,7 @@ Two pointers were written, and that is all. It is `O(1)` whether the list has 3 
 
 The same surgery works anywhere, but there is a trap in it. To put `5` between `7` and `3`, two pointers must change: the new node must point at `3`, and `7` must point at the new node. The trap is that `7` holds the **only** record of where `3` lives.
 
-Try both orders below. In the code, `seven` is the node holding 7 and `new` is the node holding 5. Run `seven.next = new` first and see what happens to 3 and 9.
+Try both orders below. In the code, `seven` is the node holding 7 and `five` is the new node holding 5. Run `seven.next = five` first and see what happens to 3 and 9.
 
 ```widget
 pointer-order
@@ -102,7 +102,7 @@ pointer-order
 You just saw the rule every linked list function follows: **hook the new node onto the rest of the list first, then cut over.** In the safe order, `5` grabs `3` while `7` is still holding it, so the rest of the list is never unreachable. In the other order, `7` lets go first, and a node that nothing points at cannot be found again.
 
 ```quiz
-Q: A list is 10 → 20 → 30. To insert 15 after 10 you run `ten.next = new` first, and only then `new.next = ten.next`. Which nodes can a walk from the head still reach?
+Q: A list is 10 → 20 → 30. To insert 15 after 10 you run `ten.next = fifteen` first, and only then `fifteen.next = ten.next`. Which nodes can a walk from the head still reach?
 - 10, 15, 20, 30
   Why not: That is the result of the safe order. Here 10 stopped pointing at 20 before anything else was pointing at it.
 * Only 10 and 15
@@ -129,10 +129,10 @@ Insert at the head, then at the tail, then search for a value. Teal nodes are th
 ```
 
 ```quiz
-Q: Which is cheaper in a singly linked list without a tail pointer?
+Q: The list in the demo only remembers its head. Which is cheaper?
 * Inserting at the head
 - Inserting at the tail
-  Why not: Without a tail pointer, the list does not know where the tail is. You must walk all n nodes to find it first.
+  Why not: The list does not know where its last node is. You must walk all n nodes to find it first.
 - They cost the same
   Why not: One end is already known and the other must be found. Finding it means walking the whole list.
 Why: The head is already known, so inserting there is O(1). Reaching the tail means walking every node first, which is O(n).
@@ -156,7 +156,7 @@ Q: A singly linked list of 500 nodes keeps a head pointer and a tail pointer. Ho
 Why: The node before the tail must become the new tail. The only way to reach it is from the head, past the 499 nodes that stay in the list.
 ```
 
-> **When to use it:** You add and remove at the front a lot, or you remove nodes you already hold (an "undo" history, a cache that drops the oldest item). If you mostly read by position, an array is faster.
+> **When to use it:** You add and remove at the front a lot, or you remove nodes you already hold (a music playlist you reorder, a cache that drops the oldest item). If you mostly read by position, an array is faster.
 
 ## Cost Cheat Sheet
 

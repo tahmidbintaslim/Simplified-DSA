@@ -17,8 +17,8 @@ const WORDS = {
     shrink: 'Drop left letter',
     reset: 'Reset',
     row: 'Letters. The window is the coloured stretch.',
-    entered: 'Entered on the right',
-    left: 'Left on the left',
+    entered: 'Taken on the right',
+    left: 'Dropped from the left',
     of: (a, n) => `${a} of ${n}`,
     start: 'The window is empty. Take the first letter.',
     grew: (letter, text, len) => `"${letter}" entered. The window "${text}" has no repeats: length ${len}.`,
@@ -114,6 +114,7 @@ function windowStretch(root, { lang = 'en' } = {}) {
     },
     shrink() {
       const twice = clash();
+      if (!twice && end === n) return; // finished: keep the summary on screen
       if (!twice) {
         message.textContent = w.blockedShrink;
         return nudge('shrink');

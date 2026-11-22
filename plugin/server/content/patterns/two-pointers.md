@@ -2,7 +2,7 @@
 
 Two pointers is a way to search through ordered data by keeping two positions and moving them toward each other (or in the same direction) based on what you see. It turns many "check every pair" problems from `O(n²)` into `O(n)`. By the end of this lesson you will be able to trace it by hand, and explain the part that feels like cheating: how it can skip most of the pairs and still be sure it missed nothing.
 
-> **Analogy:** Two people searching a bookshelf sorted by height, one starting from each end. If the pair of books they hold together is too short for the gap, the person at the short end moves inward to a taller book. Too tall? The person at the tall end moves inward. They never need to go back.
+> **Analogy:** Two people look for two books whose heights add up to exactly the height of a shelf. The books are sorted by height, and one person starts at each end. If their two books together are too short, the person at the short end moves inward to a taller book. Too tall? The person at the tall end moves inward. They never need to go back.
 
 ## The Problem
 
@@ -88,7 +88,7 @@ Q: In `[2, 4, 7, 9]` you want a sum of 13. `L` is on 2 and `R` is on 9, so the s
 - Move R left, to 7
   Why not: Moving R left picks a smaller value: 2 + 7 = 9. The sum would shrink further away from 13.
 - Stop: there is no answer
-  Why not: A sum of 11 only rules out this one pair. L can still move to bigger values, so stopping now is too early.
+  Why not: A sum of 11 only rules out the 2: even with the biggest partner it is too small. 4 and 7 can still pair with 9, so stopping now is too early.
 Why: 11 is too small. Moving R left would only pick a smaller value and shrink the sum. Moving L right picks a bigger value: 4 + 9 = 13.
 ```
 
@@ -125,16 +125,16 @@ Q: Why does pair-sum with two pointers need a sorted list?
 Why: On a sorted list, moving L right can only raise the sum and moving R left can only lower it. Without order, a move tells you nothing, and you would have to check every pair again.
 ```
 
-> **When to use it:** The input is sorted (or sorting it first is fine), and the question is about pairs, a range or two ends: "two values that add up to", "closest pair", "is it a palindrome", "remove duplicates in place". Also any time a brute force would compare every pair.
+> **When to use it:** The input is sorted (or sorting it first is fine), and the question is about pairs, a range or two ends: "two values that add up to", "closest pair", "is it a palindrome", "remove duplicates in place". It is also worth trying whenever a brute force would compare every pair.
 
-> **Watch out:** If the list is not sorted and you must not sort it (for example, you need the original positions), use a hash set instead: walk once and ask "have I seen target minus this value?".
+> **Watch out:** If the list is not sorted and you must not sort it (for example, you need the original positions), use a hash map instead: walk once, remember each value with its position, and ask "have I seen target minus this value?".
 
 ## Cost Cheat Sheet
 
 | Approach | Time | Extra space | Why |
 | --- | --- | --- | --- |
 | Brute force: every pair | `O(n²)` | `O(1)` | `n(n − 1)/2` pairs, each one added up |
-| Hash set (unsorted input) | `O(n)` | `O(n)` | One pass, but it remembers every value seen |
+| Hash map (unsorted input) | `O(n)` | `O(n)` | One pass, but it remembers every value seen |
 | Two pointers (sorted input) | `O(n)` | `O(1)` | Each step retires one value, so at most `n − 1` steps |
 | Sort first, then two pointers | `O(n log n)` | depends on the sort | The sort costs more than the search |
 

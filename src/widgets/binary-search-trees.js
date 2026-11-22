@@ -22,7 +22,7 @@ const WORDS = {
     step: (v, path, level) =>
       `${v} was compared with ${path.join(', then ')} (${path.length} comparison${path.length === 1 ? '' : 's'}) and fell into the empty spot on level ${level}.`,
     best: (h) => `Height ${h}: the shortest tree seven values can make. No search needs more than ${h} comparisons, because each arrival split what was left in half.`,
-    worst: (h, deep) => `Height ${h}: a straight line. Finding ${deep} takes ${h} comparisons, no better than scanning a list. Every value landed directly under the one before it, so no node got two children.`,
+    worst: (h, deep) => `Height ${h}: one node per level. Finding ${deep} takes ${h} comparisons, no better than scanning a list. Every value landed directly under the one before it, so no node got two children.`,
     middle: (h, deep) => `Height ${h}. Finding ${deep} takes ${h} comparisons. Same seven values, different order, different cost: start over and aim for height 3, then for height 7.`,
   },
   bn: {
@@ -37,7 +37,7 @@ const WORDS = {
     root: (v) => `${v} সবার আগে এসেছে, তাই এটাই root। এখন থেকে প্রতিটি খোঁজার প্রথম তুলনা হবে এর সাথে।`,
     step: (v, path, level) => `${v}-কে তুলনা করা হলো ${path.join(', তারপর ')}-এর সাথে (${path.length}টি তুলনা), আর সে বসল লেভেল ${level}-এর খালি জায়গায়।`,
     best: (h) => `উচ্চতা ${h}: সাতটি মান দিয়ে এর চেয়ে খাটো ট্রি হয় না। কোনো খোঁজায় ${h}টির বেশি তুলনা লাগবে না, কারণ প্রতিটি মান এসে বাকিদের দুই ভাগে ভাগ করেছে।`,
-    worst: (h, deep) => `উচ্চতা ${h}: একটা সরল রেখা। ${deep} খুঁজতে লাগে ${h}টি তুলনা, লিস্ট ধরে খোঁজার চেয়ে একটুও ভালো নয়। প্রতিটি মান বসেছে ঠিক আগেরটার নিচে, তাই কোনো নোড দুটি সন্তান পায়নি।`,
+    worst: (h, deep) => `উচ্চতা ${h}: প্রতি লেভেলে একটাই নোড। ${deep} খুঁজতে লাগে ${h}টি তুলনা, লিস্ট ধরে খোঁজার চেয়ে একটুও ভালো নয়। প্রতিটি মান বসেছে ঠিক আগেরটার নিচে, তাই কোনো নোড দুটি সন্তান পায়নি।`,
     middle: (h, deep) => `উচ্চতা ${h}। ${deep} খুঁজতে লাগে ${h}টি তুলনা। সেই একই সাতটি মান, শুধু ক্রম আলাদা, তাই খরচও আলাদা: আবার শুরু করে উচ্চতা 3 বানাও, তারপর উচ্চতা 7।`,
   },
 };

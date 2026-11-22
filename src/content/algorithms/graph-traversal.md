@@ -18,7 +18,7 @@ A ─── B ─── D
 C ───────── E
 ```
 
-A is connected to B and C. B to A and D. C to A and E. D to B and E. The nodes a node is connected to are its **neighbours**.
+A is connected to B and C. B to A and D. C to A and E. D to B and E. E to C and D. The nodes a node is connected to are its **neighbours**.
 
 ## The Shared Recipe
 
@@ -69,8 +69,8 @@ Q: In BFS from A, why is D visited before E?
 - D comes first in the alphabet
   Why not: BFS never looks at the names. The order comes from when each node joined the waiting list.
 * D joined the queue first, because B (D's neighbour) was visited before C (E's neighbour)
-- DFS and BFS always visit in the same order
-  Why not: They use different waiting lists, so their orders usually differ. In this lesson, DFS from A visits A, C, E, D, B, while BFS visits A, B, C, D, E.
+- BFS picks the next node at random, and D happened to come first
+  Why not: Nothing here is random. A queue always gives back the node that has waited longest, so the same graph and the same start give the same order every time.
 Why: A queue is first-in, first-out. B was taken out before C, so B's neighbour D joined the queue before C's neighbour E.
 ```
 
@@ -155,7 +155,7 @@ Visiting tells you that a node can be reached, not how. To draw the route, recor
 
 ## Try It
 
-Same grid, same start and goal. Switch between breadth-first and depth-first and watch the numbers: they are the visit order. Click cells to build walls.
+A grid is a graph too: each cell is a node, joined to the cells above, below, left and right. The demo runs both searches on one grid, from S to G. Switch between breadth-first and depth-first and watch the numbers: they are the visit order. Click cells to build walls.
 
 ```demo
 ```
@@ -175,7 +175,7 @@ Same grid, same start and goal. Switch between breadth-first and depth-first and
 
 ```deep-dive
 title: Deep dive: where is the stack in recursive DFS?
-DFS is often written without any visible stack: a function marks its node, then calls itself on each unmarked neighbour. The stack is still there. Every call that has not finished is remembered by the language on its **call stack**, and returning from a call is the same as popping. Two things to know. First, a very long route means very deep recursion, and languages limit that depth: Python raises `RecursionError`, and others crash with a stack overflow. An explicit stack avoids this. Second, the explicit-stack version in this lesson always goes deep first, but on some graphs its exact visit order differs from the recursive one. When the exact order matters, as in cycle detection, the recursive form is the safer one to copy.
+DFS is often written without any visible stack: a function marks its node, then calls itself on each unmarked neighbour. The stack is still there. Every call that has not finished is remembered by the language on its **call stack**, and returning from a call is the same as popping. Two things to know. First, a very long route means very deep recursion, and languages limit that depth: Python raises `RecursionError`, and others crash with a stack overflow. An explicit stack avoids this. Second, because this lesson marks a node when it joins the list, the stack version can leave a node waiting that a true DFS would have walked into next, so on some graphs its order is not a depth-first order at all. To get a true DFS with a stack, mark a node only when you take it out and skip repeats (the demo's depth-first mode does this), or use recursion. When the exact order matters, as in cycle detection, do one of those.
 ```
 
 > **Interview tip:** Grid problems ("number of islands", "rotting oranges", "shortest path in a maze") are graph problems in disguise: each cell is a node and its four neighbours are its edges. When edges have different costs, such as roads with distances, BFS is not enough; use Dijkstra's algorithm, which swaps the queue for a priority queue.

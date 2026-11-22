@@ -41,7 +41,7 @@ Q: Using the same hash and 7 buckets, which bucket does "act" go to?
 - 0
   Why not: Bucket 0 would mean the sum divides evenly by 7. Add up the codes for a, c and t and check the remainder again.
 - 2
-  Why not: Bucket 2 is where "owl" lands, with a sum of 338. "act" has different letters from "owl", so its sum is different too.
+  Why not: Bucket 2 is where "owl" lands, with a sum of 338. Add a(97) + c(99) + t(116) yourself: you get 312, and 312 % 7 is not 2.
 * 4
 Why: "act" has the same letters as "cat", so the sum is the same 312, and 312 % 7 = 4.
 ```
@@ -87,13 +87,13 @@ load factor = number of keys ÷ number of buckets
 
 It is the average chain length. At 0.5 there are twice as many buckets as keys, so most keys sit alone. At 3, an average chain holds three keys.
 
-Add keys below until the chains get long, then double the buckets. Watch which keys change bucket.
+Add all eight keys below, then double the buckets. Watch which keys change bucket.
 
 ```widget
 load-factor
 ```
 
-Two things happened when you doubled. The chains got shorter, because the same keys were spread over more buckets. And many keys moved, because a key's bucket is `sum % number of buckets`: change the number of buckets and the answer changes. That is why a table cannot just add empty buckets on the end. It has to place every key again.
+Two things happened when you doubled with the table crowded. The longest chain got shorter, because the same keys were spread over more buckets. And some keys changed bucket (fox and bee when 4 became 8), because a key's bucket is `sum % number of buckets`: change the number of buckets and the answer changes. That is why a table cannot just add empty buckets on the end. It has to place every key again.
 
 Real hash tables do this for you. They watch the load factor, and when it passes a limit (Java's `HashMap` uses `0.75`) they build a bucket array about twice as big and re-insert every key. That resize is `O(n)`, but doubling makes it rare, so inserts still average `O(1)`. It is the same bargain a growable array makes when it runs out of room.
 
@@ -122,7 +122,7 @@ Why: 300 % 4 = 0, but 300 % 8 = 4, because 300 = 37 × 8 + 4. A resize re-places
 Problem: given a list of numbers, is any number repeated?
 
 - **Brute force:** compare every number with every other number. That is about `n × n ÷ 2` pairs: `O(n²)`.
-- **Hash table:** walk the list once. For each number, ask a hash set "have I seen this?", then add it. One `O(1)` question per number: `O(n)` in total.
+- **Hash table:** walk the list once. For each number, ask a hash set (a hash table that stores only keys, no values) "have I seen this?", then add it. One `O(1)` question per number: `O(n)` in total.
 
 Here is the second way on `[4, 9, 2, 9]`.
 

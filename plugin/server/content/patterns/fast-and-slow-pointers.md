@@ -1,6 +1,6 @@
 # Fast and Slow Pointers
 
-Fast and slow pointers walk the same linked list at two speeds: slow moves one node per step, fast moves two. If the list loops back on itself, fast catches slow from behind and they land on the same node. If it does not, fast runs off the end while slow is standing in the middle. By the end of this lesson you will be able to explain why they are certain to meet on a loop, and why all of this needs only two pointers of memory.
+Fast and slow pointers walk the same linked list at two speeds: slow moves one node per step, fast moves two. If the list loops back on itself, fast catches slow from behind and they land on the same node. If it does not, fast reaches the end while slow is standing in the middle. By the end of this lesson you will be able to explain why they are certain to meet on a loop, and why all of this needs only two pointers of memory.
 
 > **Analogy:** Two runners on a track. If the track is a loop, the faster runner always comes up behind the slower one again. If the track is a straight road with an end, the fast runner just reaches the finish, and the slow one is halfway there.
 
@@ -127,7 +127,7 @@ Q: A plain list of 7 nodes (no loop). Slow and fast start at node 0. Where is sl
 * Node 3, the middle
 - Node 6, the end
   Why not: Node 6 is where fast stops. Slow moves only one step for every two that fast takes, so it covers half the distance.
-Why: Fast moves 0 → 2 → 4 → 6 while slow moves 0 → 1 → 2 → 3. Fast is on the last node and cannot take two more steps, so the loop stops with slow on node 3, the middle of 7 nodes.
+Why: Fast moves 0 → 2 → 4 → 6 while slow moves 0 → 1 → 2 → 3. Fast is on the last node and cannot take two more steps, so the walk stops with slow on node 3, the middle of 7 nodes.
 ```
 
 ## Try It

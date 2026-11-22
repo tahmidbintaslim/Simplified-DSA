@@ -45,6 +45,10 @@ export default function SearchDialog({ lang, items }) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       setActive((i) => (i + (event.key === 'ArrowDown' ? 1 : results.length - 1)) % Math.max(results.length, 1));
+    } else if (event.key === 'Escape') {
+      // A search field clears itself on the first Escape; a learner expects the box to close.
+      event.preventDefault();
+      dialog.current?.close();
     } else if (event.key === 'Enter' && results[active]) {
       event.preventDefault();
       go(results[active]);

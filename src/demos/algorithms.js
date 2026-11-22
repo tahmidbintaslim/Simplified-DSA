@@ -58,7 +58,7 @@ const SORT_WORDS = {
     firstSorted: (k) => `প্রথম ${k}টি মান এখন সাজানো।`,
     mergeStart: 'শুরু: প্রতিটি টুকরোয় একটা করে মান না থাকা পর্যন্ত তালিকাকে অর্ধেক করতে থাকো।',
     split: (lo, hi, mid) => `ইনডেক্স ${lo}-${hi}-কে ${mid}-এ ভাগ করো: আগে দুই অর্ধেক আলাদা করে সাজাও।`,
-    merge: (lo, hi, v, k) => `ইনডেক্স ${lo}-${hi} জোড়া দাও: দুই দিকের সামনের মানের মধ্যে ছোটটা, ${v}, যায় ইনডেক্স ${k}-এ।`,
+    merge: (lo, hi, v, k) => `ইনডেক্স ${lo}-${hi} মার্জ করো: দুই দিকের সামনের মানের মধ্যে ছোটটা, ${v}, যায় ইনডেক্স ${k}-এ।`,
   },
 };
 
@@ -82,7 +82,8 @@ export function bubbleSortFrames(input, lang = 'en') {
     frames.push(frame(a, [], sorted, w.bubbled(a[end], end), 4, { end, swapped }));
     // No swaps in a full pass means everything left is already in order.
     if (!swapped) {
-      frames.push(frame(a, [], sorted, w.early, 5, { swapped }));
+      // The last pass (end === 1) ends the sort anyway: nothing is saved, so do not call it early.
+      if (end > 1) frames.push(frame(a, [], sorted, w.early, 5, { swapped }));
       break;
     }
   }
@@ -287,9 +288,10 @@ export const traversalCode = (mode) => {
     `${list} = [start]`,
     `while ${list} is not empty:`,
     `  cell = take from the ${mode === 'bfs' ? 'front' : 'top'} of ${list}`,
-    '  if cell was visited: skip it',
+    // BFS marks a cell when it joins, so it never meets a repeat; the line stays so frame.line still fits.
+    mode === 'bfs' ? '  (cell was marked when it joined: never a repeat)' : '  if cell was visited: skip it',
     '  if cell is the goal: stop, follow parents back',
-    `  push each open, unvisited neighbour onto ${list}`,
+    mode === 'bfs' ? `  mark each open, unseen neighbour and push it onto ${list}` : `  push each open, unvisited neighbour onto ${list}`,
     'the goal cannot be reached',
   ];
 };
@@ -302,7 +304,7 @@ const GRID_WORDS = {
   en: {
     queue: 'queue', stack: 'stack',
     goal: (v, p) => `Reached the goal after visiting ${v} cells. Path length: ${p} steps.`,
-    visit: (r, c, list, waiting) => `Visit (${r}, ${c}). Add its unvisited neighbours to the ${list}: ${waiting} waiting.`,
+    visit: (r, c, list, waiting, bfs) => `Visit (${r}, ${c}). Add its ${bfs ? 'unseen' : 'unvisited'} neighbours to the ${list}: ${waiting} waiting.`,
     blocked: 'The goal cannot be reached: walls block every route.',
   },
   bn: {
@@ -365,7 +367,7 @@ export function gridTraversalFrames({ rows, cols, walls, start, goal, mode }, la
       path: [],
       line: 5,
       vars: { cell: `(${r},${c})`, visited: visited.length, [`${container} size`]: frontier.length },
-      caption: w.visit(r, c, w[container], frontier.length),
+      caption: w.visit(r, c, w[container], frontier.length, mode === 'bfs'),
     });
   }
 
@@ -445,9 +447,9 @@ export function bstLayout(root) {
 
 export const growthRates = [
   { id: 'o1', label: 'O(1)', ops: () => 1 },
-  { id: 'ologn', label: 'O(log n)', ops: (n) => Math.max(1, Math.ceil(Math.log2(n))) },
+  { id: 'ologn', label: 'O(log n)', ops: (n) => Math.max(1, Math.round(Math.log2(n))) },
   { id: 'on', label: 'O(n)', ops: (n) => n },
-  { id: 'onlogn', label: 'O(n log n)', ops: (n) => Math.ceil(n * Math.max(1, Math.log2(n))) },
+  { id: 'onlogn', label: 'O(n log n)', ops: (n) => Math.round(n * Math.max(1, Math.log2(n))) },
   { id: 'on2', label: 'O(n²)', ops: (n) => n * n },
 ];
 
@@ -472,14 +474,14 @@ export const pairSumCode = [
 const PAIR_WORDS = {
   en: {
     found: (x, y, t) => `${x} + ${y} = ${t}. Found the pair.`,
-    small: (x, y, s) => `${x} + ${y} = ${s} is too small. Every pair with ${x} is too small too, so move the left pointer right.`,
-    big: (x, y, s) => `${x} + ${y} = ${s} is too big. Every pair with ${y} is too big too, so move the right pointer left.`,
+    small: (x, y, s) => `${x} + ${y} = ${s} is too small, and ${y} is the biggest partner ${x} has left. So ${x} is ruled out: move the left pointer right.`,
+    big: (x, y, s) => `${x} + ${y} = ${s} is too big, and ${x} is the smallest partner ${y} has left. So ${y} is ruled out: move the right pointer left.`,
     none: (t) => `The pointers met: no two values add up to ${t}.`,
   },
   bn: {
     found: (x, y, t) => `${x} + ${y} = ${t}। জোড়া পাওয়া গেছে।`,
-    small: (x, y, s) => `${x} + ${y} = ${s}, খুব ছোট। ${x}-এর সাথে যেকোনো জোড়াও ছোটই হবে, তাই বাম পয়েন্টার ডানে সরাও।`,
-    big: (x, y, s) => `${x} + ${y} = ${s}, খুব বড়। ${y}-এর সাথে যেকোনো জোড়াও বড়ই হবে, তাই ডান পয়েন্টার বামে সরাও।`,
+    small: (x, y, s) => `${x} + ${y} = ${s}, বেশি ছোট, আর ${x}-এর বাকি সঙ্গীদের মধ্যে ${y}-ই সবচেয়ে বড়। তাই ${x} বাদ: বাম পয়েন্টার ডানে সরাও।`,
+    big: (x, y, s) => `${x} + ${y} = ${s}, বেশি বড়, আর ${y}-এর বাকি সঙ্গীদের মধ্যে ${x}-ই সবচেয়ে ছোট। তাই ${y} বাদ: ডান পয়েন্টার বামে সরাও।`,
     none: (t) => `পয়েন্টার দুটো মিলে গেল: কোনো দুটো মান যোগ করে ${t} হয় না।`,
   },
 };
@@ -634,20 +636,20 @@ const ARRAY_WORDS = {
   en: {
     room: (n) => `Make room: add an empty slot at the end (index ${n}).`,
     shiftRight: (v, from, to) => `Shift ${v} right, from index ${from} to ${to}.`,
-    put: (x, i, c) => `Put ${x} into the gap at index ${i}. ${c} value${c === 1 ? '' : 's'} shifted right: O(n).`,
+    put: (x, i, c) => `Put ${x} into the gap at index ${i}. ${c ? `${c} value${c === 1 ? '' : 's'} shifted right: O(n).` : 'Nothing had to shift: at the end, insert is O(1).'}`,
     remove: (x, i) => `Remove ${x} from index ${i}.`,
     gap: (i) => `That leaves a gap at index ${i}.`,
     shiftLeft: (v, from, to) => `Shift ${v} left, from index ${from} to ${to}.`,
-    drop: (c) => `Drop the empty last slot. ${c} value${c === 1 ? '' : 's'} shifted left to close the gap: O(n).`,
+    drop: (c) => `Drop the empty last slot. ${c ? `${c} value${c === 1 ? '' : 's'} shifted left to close the gap: O(n).` : 'Nothing had to shift: deleting the last value is O(1).'}`,
   },
   bn: {
     room: (n) => `জায়গা বানাও: শেষে একটা খালি ঘর যোগ করো (ইনডেক্স ${n})।`,
     shiftRight: (v, from, to) => `${v}-কে ডানে সরাও, ইনডেক্স ${from} থেকে ${to}-এ।`,
-    put: (x, i, c) => `ফাঁকা ইনডেক্স ${i}-এ ${x} বসাও। ${c}টি মান ডানে সরেছে: O(n)।`,
+    put: (x, i, c) => `ফাঁকা ইনডেক্স ${i}-এ ${x} বসাও। ${c ? `${c}টি মান ডানে সরেছে: O(n)।` : 'কিছুই সরাতে হয়নি: একদম শেষে যোগ করা O(1)।'}`,
     remove: (x, i) => `ইনডেক্স ${i} থেকে ${x} সরাও।`,
     gap: (i) => `ইনডেক্স ${i}-এ একটা ফাঁকা ঘর থেকে গেল।`,
     shiftLeft: (v, from, to) => `${v}-কে বামে সরাও, ইনডেক্স ${from} থেকে ${to}-এ।`,
-    drop: (c) => `শেষের খালি ঘরটা বাদ দাও। ফাঁক বন্ধ করতে ${c}টি মান বামে সরেছে: O(n)।`,
+    drop: (c) => `শেষের খালি ঘরটা বাদ দাও। ${c ? `ফাঁক বন্ধ করতে ${c}টি মান বামে সরেছে: O(n)।` : 'কিছুই সরাতে হয়নি: শেষ মানটা মোছা O(1)।'}`,
   },
 };
 

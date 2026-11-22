@@ -23,7 +23,7 @@ const WORDS = {
     visit: (v, added) => `Visited ${v}. ${added.length ? `Its new neighbour${added.length === 1 ? '' : 's'} ${added.join(', ')} joined the newest end.` : 'It has no new neighbours, so nothing joined.'}`,
     bfs: (order) => `You always took the oldest: that is BFS. Look at the order, ${order}: every node 1 step from A came before any node 2 steps away.`,
     dfs: (order) => `You always took the newest: that is DFS. Look at the order, ${order}: it ran down one route as far as it could before coming back.`,
-    mixed: (order) => `You mixed both ends. Every node still got visited (${order}), but the order is neither BFS nor DFS. Reset and stick to one end.`,
+    mixed: (order) => `You mixed both ends. Every node still got visited (${order}), but you did not follow one rule the whole way, so nothing is promised about the order. Reset and stick to one end.`,
   },
   bn: {
     goal: 'এবার সার্চটা তুমি নিজেই। নোডগুলো নিচের তালিকায় অপেক্ষা করে; প্রতিবার ঠিক করো পরের নোডটা তালিকার কোন মাথা থেকে নেবে।',
@@ -42,7 +42,7 @@ const WORDS = {
     visit: (v, added) => `${v} ভিজিট হলো। ${added.length ? `তার নতুন প্রতিবেশী ${added.join(', ')} তালিকার নতুন মাথায় যোগ হলো।` : 'তার কোনো নতুন প্রতিবেশী নেই, তাই কিছুই যোগ হলো না।'}`,
     bfs: (order) => `তুমি প্রতিবার সবচেয়ে পুরোনোটা নিয়েছ: এটাই BFS। ক্রমটা দেখো, ${order}: A থেকে 1 ধাপ দূরের সব নোড এসেছে 2 ধাপ দূরের যেকোনো নোডের আগে।`,
     dfs: (order) => `তুমি প্রতিবার সবচেয়ে নতুনটা নিয়েছ: এটাই DFS। ক্রমটা দেখো, ${order}: একটা পথ ধরে যতদূর যাওয়া যায় গিয়ে তারপর ফিরে এসেছে।`,
-    mixed: (order) => `তুমি দুই মাথা মিশিয়ে নিয়েছ। তবু সব নোডই ভিজিট হয়েছে (${order}), কিন্তু ক্রমটা BFS-ও না, DFS-ও না। আবার শুরু করে এক মাথায় লেগে থাকো।`,
+    mixed: (order) => `তুমি দুই মাথা মিশিয়ে নিয়েছ। তবু সব নোডই ভিজিট হয়েছে (${order}), কিন্তু পুরোটা সময় এক নিয়মে চলোনি, তাই ক্রম নিয়ে কোনো নিশ্চয়তা নেই। আবার শুরু করে এক মাথায় লেগে থাকো।`,
   },
 };
 

@@ -17,7 +17,7 @@ That game is binary search. To write it as code, we keep track of the part of th
 
 - `lo`: the first index still in play,
 - `hi`: the last index still in play,
-- `mid`: the index halfway between them, the one you check.
+- `mid`: the index halfway between them, rounded down when there are two middles; it is the one you check.
 
 > **Key idea:** It only works on **sorted** data. Sorting is what tells you which half to throw away. On a shuffled list, turning over a card tells you nothing about its neighbours.
 
@@ -135,7 +135,7 @@ That is fine when you only ask "is it here?". When you need the **first** positi
 
 ```deep-dive
 title: Deep dive: why some code writes `lo + (hi - lo) // 2`
-In Python, integers grow as big as they need to, so `(lo + hi) // 2` is always fine. In languages with fixed-size integers (Java, C, C++), `lo + hi` can be larger than the biggest number an `int` can hold when the list has more than about a billion items. The sum wraps around to a negative number, and `mid` points at nonsense.
+In Python, integers grow as big as they need to, so `(lo + hi) // 2` is always fine. In languages with fixed-size integers (Java, C, C++), `lo + hi` can be larger than the biggest number an `int` can hold when the list has more than about a billion items. The sum overflows (in Java it wraps around to a negative number), and `mid` points at nonsense.
 
 `lo + (hi - lo) // 2` gives the same middle without ever adding two big numbers together. This exact bug sat in Java's own library binary search for nearly a decade before anyone noticed.
 ```
