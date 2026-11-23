@@ -61,7 +61,7 @@ function heapIndex(root, { lang = 'en' } = {}) {
   const w = WORDS[lang] ?? WORDS.en;
   const heap = [2, 5, 3, 9, 7, 8, 4, 12, 10, 11];
   const n = heap.length;
-  let i = 4;
+  let i = 0; // the lesson asks the learner to walk down from the root
 
   root.innerHTML = `
     <p class="widget-goal">${w.goal}</p>

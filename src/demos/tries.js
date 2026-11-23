@@ -20,7 +20,7 @@ const CAPTIONS = {
   en: {
     root: 'the root',
     start: 'Start at the root. It stands for the empty prefix: no letters read yet.',
-    shared: (p, c) => `"${p}" is already here, put there by another word. Follow the '${c}' link: nothing new is stored.`,
+    shared: (p, c) => `"${p}" is already here, put there by an earlier insert. Follow the '${c}' link: nothing new is stored.`,
     create: (parent, c, p) => `No '${c}' link under ${parent}. Create a node for "${p}" and step down.`,
     mark: (word, created, shared) => `Every letter has a node. Put an end mark on "${word}". New nodes: ${created}. Shared with other words: ${shared}.`,
     already: (word) => `"${word}" already has its end mark. Nothing changes.`,
@@ -32,12 +32,12 @@ const CAPTIONS = {
     noPrefix: (parent, c, p) => `No '${c}' link under ${parent}. No stored word starts with "${p}".`,
     collect: (id) => `"${id}" has an end mark: add it to the results.`,
     pass: (id) => `"${id}" has no end mark. It is only a step on the way: keep going down.`,
-    done: (p, list, rest) => `${list.length} word${list.length === 1 ? '' : 's'} start${list.length === 1 ? 's' : ''} with "${p}": ${list.join(', ')}. The other ${rest} stored word${rest === 1 ? ' was' : 's were'} never looked at.`,
+    done: (p, list, rest) => `${list.length} word${list.length === 1 ? '' : 's'} start${list.length === 1 ? 's' : ''} with "${p}": ${list.join(', ')}.${rest ? ` The other ${rest} stored word${rest === 1 ? ' was' : 's were'} never looked at.` : ''}`,
   },
   bn: {
     root: 'রুট',
     start: 'রুট থেকে শুরু। রুট মানে ফাঁকা প্রিফিক্স: এখনও কোনো অক্ষর পড়া হয়নি।',
-    shared: (p, c) => `"${p}" আগে থেকেই আছে, অন্য একটা শব্দ এটা বানিয়ে রেখেছে। '${c}' লিংক ধরে নামো: নতুন কিছু জমা হলো না।`,
+    shared: (p, c) => `"${p}" আগে থেকেই আছে, আগের একটা ইনসার্ট এটা বানিয়ে রেখেছে। '${c}' লিংক ধরে নামো: নতুন কিছু জমা হলো না।`,
     create: (parent, c, p) => `${parent}-এর নিচে '${c}' লিংক নেই। "${p}"-এর জন্য একটা নোড বানাও আর নিচে নামো।`,
     mark: (word, created, shared) => `সব অক্ষরের নোড আছে। "${word}"-এ শেষ-চিহ্ন বসাও। নতুন নোড: ${created}টি। অন্য শব্দের সাথে ভাগ করা: ${shared}টি।`,
     already: (word) => `"${word}"-এ শেষ-চিহ্ন আগে থেকেই আছে। কিছুই বদলায় না।`,
@@ -49,7 +49,7 @@ const CAPTIONS = {
     noPrefix: (parent, c, p) => `${parent}-এর নিচে '${c}' লিংক নেই। "${p}" দিয়ে শুরু কোনো শব্দ জমা নেই।`,
     collect: (id) => `"${id}"-এ শেষ-চিহ্ন আছে: ফলাফলে যোগ করো।`,
     pass: (id) => `"${id}"-এ শেষ-চিহ্ন নেই। এটা শুধু পথের একটা ধাপ: নিচে নামতে থাকো।`,
-    done: (p, list, rest) => `"${p}" দিয়ে শুরু ${list.length}টি শব্দ: ${list.join(', ')}। জমা থাকা বাকি ${rest}টি শব্দের দিকে তাকাতেই হয়নি।`,
+    done: (p, list, rest) => `"${p}" দিয়ে শুরু ${list.length}টি শব্দ: ${list.join(', ')}।${rest ? ` জমা থাকা বাকি ${rest}টি শব্দের দিকে তাকাতেই হয়নি।` : ''}`,
   },
 };
 

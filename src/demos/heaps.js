@@ -54,13 +54,14 @@ const HEAP_WORDS = {
     two: (v, i, a, l, b, r, c) => `${v} at index ${i} has children ${a} (index ${l}) and ${b} (index ${r}). The smaller one is ${c}.`,
     one: (v, i, a, l) => `${v} at index ${i} has one child, ${a} (index ${l}).`,
     downSwap: (v, c) => `${c} < ${v}: swap with the smaller child, so the new parent is no bigger than both.`,
-    downStop: (v, c) => `${v} ≤ ${c}: it is no bigger than its children, so it stays.`,
-    leaf: (v, i, n) => `${v} is at index ${i}. Its first child would be index ${2 * i + 1}, past the end (${n} values), so it is a leaf: stop.`,
+    downSwapOne: (v, c) => `${c} < ${v}: the child is smaller, so swap them.`,
+    downStop: (v, c) => `${v} ≤ ${c}: no child is smaller, so it stays.`,
+    leaf: (v, i, n) => `${v} is at index ${i}. Its first child would be index ${2 * i + 1}, past the end (${n} value${n === 1 ? '' : 's'}), so it is a leaf: stop.`,
     popDone: (v, s) => `Removed ${v} with ${s}. One path from the root down, never the whole heap: O(log n).`,
     peek: (v) => `The smallest value is heap[0] = ${v}. One read, no walking: O(1).`,
     peekEmpty: 'The heap is empty: there is nothing at index 0.',
     buildTiny: 'Fewer than 2 values: already a heap.',
-    buildStart: (first, last, p) => `Start from the array exactly as it is. Indexes ${first} to ${last} are leaves, with nothing below them to fix. Work backwards from the last parent, index ${p}.`,
+    buildStart: (first, last, p) => `Start from the array exactly as it is. ${first === last ? `Index ${first} is a leaf` : `Indexes ${first} to ${last} are leaves`}, with nothing below to fix. Work backwards from the last parent, index ${p}.`,
     buildDone: (n, s) => `A heap of ${n} values, built with ${s}. That is fewer than n, because most values sit near the bottom and barely move: O(n).`,
   },
   bn: {
@@ -77,13 +78,14 @@ const HEAP_WORDS = {
     two: (v, i, a, l, b, r, c) => `ইনডেক্স ${i}-এর ${v}-এর দুটি সন্তান: ${a} (ইনডেক্স ${l}) আর ${b} (ইনডেক্স ${r})। ছোটটা হলো ${c}।`,
     one: (v, i, a, l) => `ইনডেক্স ${i}-এর ${v}-এর একটাই সন্তান: ${a} (ইনডেক্স ${l})।`,
     downSwap: (v, c) => `${c} < ${v}: ছোট সন্তানের সাথে অদলবদল করো, যাতে নতুন parent দুজনের কারও চেয়ে বড় না হয়।`,
-    downStop: (v, c) => `${v} ≤ ${c}: সে তার সন্তানদের চেয়ে বড় নয়, তাই এখানেই থাকবে।`,
+    downSwapOne: (v, c) => `${c} < ${v}: সন্তানটা ছোট, তাই অদলবদল করো।`,
+    downStop: (v, c) => `${v} ≤ ${c}: তার কোনো সন্তানই তার চেয়ে ছোট নয়, তাই সে এখানেই থাকবে।`,
     leaf: (v, i, n) => `${v} আছে ইনডেক্স ${i}-এ। তার প্রথম সন্তান হতো ইনডেক্স ${2 * i + 1}-এ, যা শেষ সীমার বাইরে (মান আছে ${n}টি), তাই সে একটা leaf: থামো।`,
     popDone: (v, s) => `${v} সরাতে লাগল ${s}। root থেকে নিচে একটাই পথ, পুরো হিপ কখনো নয়: O(log n)।`,
     peek: (v) => `সবচেয়ে ছোট মান হলো heap[0] = ${v}। একবার পড়া, কোনো হাঁটাহাঁটি নেই: O(1)।`,
     peekEmpty: 'হিপ খালি: ইনডেক্স 0-তে কিছু নেই।',
     buildTiny: '2টির কম মান: এটা আগে থেকেই হিপ।',
-    buildStart: (first, last, p) => `অ্যারেটা যেমন আছে তেমনই নিয়ে শুরু করো। ইনডেক্স ${first} থেকে ${last} হলো leaf, তাদের নিচে ঠিক করার কিছু নেই। শেষ parent, ইনডেক্স ${p} থেকে পেছনের দিকে এগোও।`,
+    buildStart: (first, last, p) => `অ্যারেটা যেমন আছে তেমনই নিয়ে শুরু করো। ${first === last ? `ইনডেক্স ${first}` : `ইনডেক্স ${first} থেকে ${last}`} হলো leaf, নিচে ঠিক করার কিছু নেই। শেষ parent, ইনডেক্স ${p} থেকে পেছনের দিকে এগোও।`,
     buildDone: (n, s) => `${n}টি মানের হিপ তৈরি হলো, লাগল ${s}। সংখ্যাটা n-এর চেয়ে কম, কারণ বেশির ভাগ মান থাকে নিচের দিকে আর প্রায় নড়েই না: O(n)।`,
   },
 };
@@ -132,7 +134,7 @@ function siftDown(a, start, frames, w, lines, quiet = false) {
       compare: hasRight ? [l, r] : [l],
       line: lines.check,
       vars: { i, 'heap[i]': a[i], 'smaller child': `heap[${c}] = ${a[c]}` },
-      caption: `${look} ${smaller ? w.downSwap(a[i], a[c]) : w.downStop(a[i], a[c])}`,
+      caption: `${look} ${!smaller ? w.downStop(a[i], a[c]) : hasRight ? w.downSwap(a[i], a[c]) : w.downSwapOne(a[i], a[c])}`,
     }));
     if (!smaller) return swaps;
     [a[i], a[c]] = [a[c], a[i]];

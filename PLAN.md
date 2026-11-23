@@ -1,5 +1,5 @@
 # Simplified DSA - Platform Plan
-> **Superseded (November 2026):** the site moved to Next.js + React with Clerk sign-in, a Neon database and English/Bangla pages. The stack notes below describe the original Vite plan and are kept for history; see the README for the current architecture.
+> **Updated November 2026:** the site moved from the original Vite plan to Next.js + React with Clerk sign-in, a Neon database and English/Bangla pages. This file now describes the current state. See the README for setup and architecture.
 
 ## Vision
 
@@ -11,25 +11,22 @@ The codebase is also a teaching tool. Collaborators should be able to learn HTML
 
 ## Current Stack
 
-- **Runtime:** Vite
-- **UI:** Plain HTML, CSS, and modern JavaScript
-- **Content:** Markdown files stored in `src/content`
-- **Deployment:** Vercel (production at dsa.tahmid.space from `main`, previews for other branches)
+- **Framework:** Next.js 16 (App Router) with React 19
+- **Sign-in:** Clerk
+- **Database:** Neon Postgres (resource library, progress, quiz attempts, mission progress)
+- **Content:** Markdown files in `src/content`, rendered on the server
+- **Deployment:** Vercel, Singapore region (production at dsa.tahmid.space)
 - **Package Manager:** pnpm
 
 ## Current Product Shape
 
-The first version has two learning sections:
+16 lessons in three sections, in English and Bangla:
 
-1. **Data Structures**
-   - What data structures are
-   - Arrays and Strings
-   - Later: Linked Lists, Stacks, Queues, Hash Tables, Trees, Heaps, Graphs
+1. **Data Structures:** Arrays and Strings, Linked Lists, Stacks and Queues, Hash Tables, Binary Search Trees, Heaps and Priority Queues, Tries
+2. **Algorithms:** Big O, Binary Search, Sorting, Graph Traversal, Dynamic Programming
+3. **Interview Patterns:** Two Pointers, Sliding Window, Fast and Slow Pointers, Prefix Sums
 
-2. **Algorithms**
-   - What algorithms are
-   - Big O and complexity
-   - Later: Searching, Sorting, Recursion, Two Pointers, Sliding Window, Graph Traversal
+Around the lessons: simulators with missions, lesson quizzes, a timed exam per section, a practice page and search.
 
 Each topic should be written in our own voice after researching trusted references. Source links can live inside the Markdown so we remember where facts came from without copying another explanation.
 
@@ -59,13 +56,13 @@ Each data structure lesson should answer:
 - What does the compiler, interpreter, VM, runtime, or garbage collector do?
 - What does the CPU or RAM care about?
 
-The first implementation uses read-only language comparison tabs. A real editor and runner can come later.
+Today only the Arrays and Strings lesson has language comparison tabs, and they are read-only. Coding exercises run JavaScript only.
 
 ## Engineering Principles
 
 ### Keep It Simple
 
-Use Vite, HTML, CSS, and JavaScript until the product proves it needs more. Do not migrate to React, Next.js, or any other framework by default.
+The project started on Vite with plain HTML, CSS and JavaScript. It moved to Next.js when it needed accounts, two languages and saved progress. Do not add another framework or large dependency without a need of that size.
 
 ### Clean Code
 
@@ -81,9 +78,9 @@ Use Vite, HTML, CSS, and JavaScript until the product proves it needs more. Do n
 ### JavaScript Style
 
 - Use modern ES syntax.
-- Use OOP for app modules, renderers, and future visualizers.
+- Pages and interface parts are React components. Demos, widgets and the Markdown renderer in `src/` are plain JavaScript modules.
 - Keep data in plain objects and arrays when that is enough.
-- Avoid global state except for the top-level app instance.
+- Avoid global state.
 - Use private helper methods when they reduce repetition inside a class.
 
 ### CSS Style
@@ -96,22 +93,18 @@ Use Vite, HTML, CSS, and JavaScript until the product proves it needs more. Do n
 ## Architecture
 
 ```text
-src/
-  core/
-    App.js              App coordinator and screen rendering
-    router.js           Lesson URL helpers (no DOM, unit tested)
-  content/
-    curriculum.js       Lesson registry and raw Markdown imports
-    languageExamples.js Language-specific code and runtime notes
-    data-structures/    Data structure lessons
-    algorithms/         Algorithm lessons
-  utils/
-    markdown.js         Small Markdown-to-HTML renderer
-  style.css             App styles
-  main.js               Browser entry point
+app/          Routes: [lang] home, lessons, simulators, quizzes, exams, practice, sign-in, mcp
+components/   React components (LessonView, StudyPanel, CodeLab, QuizRunner, ExamRunner ...)
+lib/          i18n, lessons, course, db, runner, search, simulators
+src/content/  curriculum.js, Markdown lessons, bn/, exercises/, practice.js
+src/demos/    Step generators, the player, missions
+src/widgets/  Teaching widgets
+src/utils/    Markdown renderer and icons
+db/           schema.sql and the resource library
+mcp/, plugin/ MCP server and Claude plugin
 ```
 
-This structure should stay simple until the app has enough real features to justify deeper modules.
+The README has the full tree.
 
 ## Research Sources
 
@@ -143,26 +136,28 @@ This follows a multimodal and Universal Design for Learning direction: multiple 
 
 ## Near-Term Roadmap
 
-- [x] Keep the project on Vite, plain JavaScript, CSS, and Markdown.
-- [x] Build the first real learning shell with Data Structures and Algorithms sections.
-- [x] Write the first Data Structures lesson: Arrays and Strings.
-- [x] Write the first Algorithms lesson: Big O.
+- [x] Build the learning shell with Data Structures and Algorithms sections.
+- [x] Write the first lessons: Arrays and Strings, Big O.
 - [x] Add contributor docs for CSS, JavaScript, OOP, content, Git, and deployment.
 - [ ] Add a contributor guide for HTML.
 - [x] Add language comparison tabs for the Arrays lesson.
 - [x] Give every lesson its own URL.
-- [ ] Add the first small interactive visualizer after the concept and language comparison shape feel right.
-- [ ] Add a browser editor after we define safe execution and language support.
-- [x] Deploy preview builds to Vercel.
+- [x] Add an interactive demo to every lesson, plus teaching widgets.
+- [x] Add quizzes, section exams and simulators with missions.
+- [x] Add a browser code runner: JavaScript in a Web Worker against tests, with a plain text editor.
+- [x] Move to Next.js with accounts (Clerk), saved progress (Neon) and Bangla.
+- [x] Add search, a practice page and a resource library.
+- [x] Deploy to Vercel.
+- [ ] Save exam scores and solved exercises to the account.
+- [ ] Have a native speaker review the Bangla text.
+- [ ] Move Clerk from development keys to production keys.
+- [ ] Replace the plain text editor with one that has syntax colouring.
+- [ ] Support languages other than JavaScript in exercises.
 
 ## Future Evaluation
 
-Only revisit larger framework choices after the plain Vite app starts to strain.
+The move to Next.js happened for the reasons this section used to list: server rendering, auth and database-backed progress. Still open:
 
-Possible future directions:
-
-- **React + TanStack Router/Query:** If the app needs complex client state, nested routes, or data loading patterns.
-- **Next.js:** If the app needs server rendering, content indexing, auth, database-backed progress, or stronger SEO pages.
-- **MDX:** If lessons need embedded interactive components inside Markdown.
+- **MDX:** if lessons need embedded components beyond the fenced blocks the Markdown renderer supports today.
 
 Framework migration is a product decision, not a default engineering move.

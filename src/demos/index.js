@@ -1525,7 +1525,14 @@ function mountPrefixSums(root, { lang = 'en' } = {}) {
   run(false);
 }
 
+import demoHeaps from './heaps.js';
+import demoTries from './tries.js';
+import demoDynamicProgramming from './dynamic-programming.js';
+
 export const demos = {
+  ...demoHeaps,
+  ...demoTries,
+  ...demoDynamicProgramming,
   'array-ops': {
     title: 'Insert, delete and read',
     intro: 'Change the array and count how many values move.',

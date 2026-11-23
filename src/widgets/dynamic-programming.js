@@ -18,7 +18,8 @@ const WORDS = {
     memo: 'Remember answers', calls: 'Calls', find: 'Light up every call of',
     plain: (n, calls, value, twos) => `ways(${n}) = ${value}, and it took ${calls} calls. The small questions repeat: ways(2) alone is worked out ${twos} time${twos === 1 ? '' : 's'}.`,
     kept: (n, calls, all) => `With memory: ${calls} calls instead of ${all}. A dashed circle is a question asked before: one lookup, and the faded calls under it never happen.`,
-    askedPlain: (k, times, each) => `ways(${k}) is asked ${times} time${times === 1 ? '' : 's'}, and worked out from scratch every time${each > 1 ? ` (${each} calls each)` : ''}.`,
+    askedPlain: (k, times, each) => times === 1 ? `ways(${k}) is asked once, and working it out takes ${each} calls.`
+      : `ways(${k}) is asked ${times} times, and worked out from scratch every time (${each} calls each).`,
     askedKept: (k, hits, gone) => `ways(${k}) is worked out once.${hits ? ` ${hits} later ask${hits === 1 ? ' is a lookup' : 's are lookups'}.` : ''}${gone ? ` ${gone} more ${gone === 1 ? 'is' : 'are'} never asked at all, because the call above was already answered.` : ''}`,
     askedBase: (k, times) => `ways(${k}) is a base case: it answers 1 straight away. It is asked ${times} time${times === 1 ? '' : 's'}.`,
   },
@@ -29,7 +30,8 @@ const WORDS = {
     memo: 'উত্তর মনে রাখো', calls: 'কল', find: 'এই প্রশ্নের সব কল জ্বালাও',
     plain: (n, calls, value, twos) => `ways(${n}) = ${value}, আর এতে লেগেছে ${calls}টি কল। ছোট প্রশ্নগুলো বারবার ফিরে আসে: শুধু ways(2)-ই হিসাব করা হয়েছে ${twos} বার।`,
     kept: (n, calls, all) => `মনে রাখলে: ${all}টির বদলে ${calls}টি কল। ড্যাশ দেওয়া বৃত্ত মানে আগেই করা প্রশ্ন: একবার দেখে নেওয়া, আর তার নিচের ফ্যাকাশে কলগুলো আর হয়ই না।`,
-    askedPlain: (k, times, each) => `ways(${k}) জিজ্ঞেস করা হয়েছে ${times} বার, আর প্রতিবারই গোড়া থেকে হিসাব করা হয়েছে${each > 1 ? ` (প্রতিবার ${each}টি কল)` : ''}।`,
+    askedPlain: (k, times, each) => times === 1 ? `ways(${k}) জিজ্ঞেস করা হয়েছে একবার, আর তা হিসাব করতে লেগেছে ${each}টি কল।`
+      : `ways(${k}) জিজ্ঞেস করা হয়েছে ${times} বার, আর প্রতিবারই গোড়া থেকে হিসাব করা হয়েছে (প্রতিবার ${each}টি কল)।`,
     askedKept: (k, hits, gone) => `ways(${k}) হিসাব করা হয়েছে একবারই।${hits ? ` পরের ${hits} বার শুধু লিখে রাখা উত্তরটা দেখে নেওয়া।` : ''}${gone ? ` আরও ${gone} বার প্রশ্নটা ওঠেইনি, কারণ ওপরের কলের উত্তর আগেই জানা ছিল।` : ''}`,
     askedBase: (k, times) => `ways(${k}) একটা বেস কেস: সাথে সাথেই উত্তর দেয় 1। এটা জিজ্ঞেস করা হয়েছে ${times} বার।`,
   },

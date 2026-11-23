@@ -3207,28 +3207,10 @@ input:focus-visible,
   stroke-width: 2;
 }
 
-.hero-figure .cells-figure {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--raised);
-  padding: 22px;
-  box-shadow: 0 1px 2px rgb(9 9 11 / 4%), 0 24px 48px -24px color-mix(in srgb, var(--accent) 40%, transparent);
-}
-
-.hero-figure .array-row {
-  gap: 6px;
-}
 
 @media (min-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  }
-
-  .hero-figure .array-value {
-    width: 48px;
-    height: 48px;
-    font-size: 1.05rem;
   }
 }
 
@@ -3582,72 +3564,6 @@ input:focus-visible,
   min-height: min(760px, calc(100vh - 64px));
 }
 
-.hero-figure {
-  position: relative;
-}
-
-.beam {
-  position: absolute;
-  bottom: calc(100% - 1px);
-  left: 50%;
-  width: 4px;
-  height: 120vh;
-  border-radius: 3px;
-  background: linear-gradient(to top, var(--beam-core), color-mix(in srgb, var(--beam-glow) 70%, var(--beam-core)) 18%, color-mix(in srgb, var(--beam-glow) 40%, transparent) 60%, transparent);
-  box-shadow:
-    0 0 16px 4px color-mix(in srgb, var(--beam-glow) 80%, transparent),
-    0 0 90px 30px color-mix(in srgb, var(--beam-glow) 30%, transparent),
-    0 0 220px 60px color-mix(in srgb, var(--beam-glow) 14%, transparent);
-  transform: translateX(-50%);
-}
-
-/* Where the light lands: a pool on the card's top edge. */
-.hero-figure::after {
-  content: "";
-  position: absolute;
-  top: -40px;
-  left: 50%;
-  width: 70%;
-  height: 80px;
-  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--beam-glow) 45%, transparent), transparent 70%);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.hero-figure .cells-figure {
-  position: relative;
-  z-index: 1;
-  border-color: color-mix(in srgb, var(--beam-glow) 35%, var(--line));
-}
-
-.hero-figure .array-row {
-  justify-content: center;
-  width: max-content;
-  margin-inline: auto;
-}
-
-.hero-figure figcaption {
-  text-align: center;
-}
-
-/* The cell under the beam glows. */
-.hero-figure .is-hit > .array-value {
-  box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--beam-glow) 22%, transparent),
-    0 0 28px 4px color-mix(in srgb, var(--beam-glow) 45%, transparent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .beam {
-    animation: beam-breathe 4.8s ease-in-out infinite;
-  }
-
-  @keyframes beam-breathe {
-    50% {
-      opacity: 0.78;
-    }
-  }
-}
 
 /* --- Numbers panel --- */
 .home-numbers {
@@ -3707,10 +3623,6 @@ input:focus-visible,
   .hero {
     min-height: 0;
     padding-top: 40px;
-  }
-
-  .beam {
-    display: none;
   }
 
   .numbers-panel > div {
@@ -3914,40 +3826,6 @@ input:focus-visible,
   min-height: 0;
 }
 
-/* The hero step is driven by the learner; the beam follows the middle cell. */
-.hero-figure .array-cell {
-  width: 48px;
-  min-width: 48px;
-}
-
-.hero-figure .array-row {
-  gap: 6px;
-}
-
-.beam {
-  left: calc(50% + var(--mid-offset, 0) * 54px);
-}
-
-.hero-figure::after {
-  left: calc(50% + var(--mid-offset, 0) * 54px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .beam,
-  .hero-figure::after {
-    transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-.hero-steps {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 16px 0 0;
-}
 
 .demo-button:disabled {
   cursor: default;

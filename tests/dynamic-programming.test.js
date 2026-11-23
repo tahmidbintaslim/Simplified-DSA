@@ -10,6 +10,26 @@ const load = async () => {
   }
 };
 const dp = await load();
+const { default: exercises } = await import('../src/content/exercises/dynamic-programming.js');
+
+test('exercises: solutions pass and starters do not', () => {
+  const passes = (code, exercise) => {
+    const fn = new Function(`${code}\nreturn ${exercise.fn};`)();
+    return exercise.tests.every(({ args, expect }) => {
+      try {
+        assert.deepEqual(fn(...structuredClone(args)), expect);
+        return true;
+      } catch {
+        return false;
+      }
+    });
+  };
+  for (const exercise of exercises) {
+    assert.ok(passes(exercise.solution, exercise), `${exercise.id}: solution fails`);
+    assert.ok(!passes(exercise.starter, exercise), `${exercise.id}: starter passes`);
+    for (const text of [exercise.title, exercise.prompt, exercise.hint]) assert.ok(text.en && /[ঀ-৿]/.test(text.bn));
+  }
+});
 
 test('the dynamic programming module loads in node', () => assert.equal(dp.error, undefined, String(dp.error)));
 

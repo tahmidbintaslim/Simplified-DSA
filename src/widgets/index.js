@@ -14,6 +14,9 @@ import lessonSlidingWindow from './sliding-window.js';
 import lessonSorting from './sorting.js';
 import lessonStacksAndQueues from './stacks-and-queues.js';
 import lessonTwoPointers from './two-pointers.js';
+import lessonHeaps from './heaps.js';
+import lessonTries from './tries.js';
+import lessonDynamicProgramming from './dynamic-programming.js';
 
 /**
  * Small interactive widgets that sit inside a lesson's reading, one idea
@@ -559,6 +562,9 @@ function stringBytes(root, { lang = 'en' }) {
 }
 
 export const widgets = {
+  ...lessonDynamicProgramming,
+  ...lessonTries,
+  ...lessonHeaps,
   ...lessonBigO,
   ...lessonBinarySearchTrees,
   ...lessonFastAndSlowPointers,

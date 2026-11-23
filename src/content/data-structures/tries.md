@@ -127,7 +127,7 @@ Why: The walk c, a, r finds every node in place. Insert only switches on the end
 
 ## Prefix Search: Where A Trie Wins
 
-"Which words start with `ca`?" takes two moves. Walk down `c`, `a`, exactly like a lookup. Then every word below that node starts with `ca`, and no word anywhere else does. Collect them by visiting the nodes below, the same depth-first walk as in the Graph Traversal lesson, and keep each node that has an end mark.
+"Which words start with `ca`?" takes two moves. Walk down `c`, `a`, exactly like a lookup. Then every word below that node starts with `ca`, and no word anywhere else does. Collect them like this: look at the node, then go into each of its children and do the same thing there, keeping each node that has an end mark. The in-order walk in the Binary Search Trees lesson went through a tree branch by branch in the same way; this kind of walk is called depth-first.
 
 Take the children in alphabetical order and the results come out sorted for free: `car`, `card`, `care`, `cat`.
 
@@ -158,7 +158,7 @@ A node has to hold a link for each letter that might come next. The simplest des
 
 The other design keeps a small hash map in each node, holding only the links that exist. It wastes less, but each step is now a hash lookup instead of an array index.
 
-For Bangla the array design does not work at all. `কর`, `করা` and `করিম` share the path `ক`, `র` just as `car` and `card` share theirs, but Bangla has far more than 26 symbols, and each one is a separate Unicode character (the `ি` in `করিম` is a step of its own). A map in each node, keyed by character, handles that without change.
+For Bangla the 26-slot array does not work at all. `কর`, `করা` and `করিম` share the path `ক`, `র` just as `car` and `card` share theirs, but Bangla has far more than 26 symbols, and each one is a separate Unicode character (the `ি` in `করিম` is a step of its own). A map in each node, keyed by character, handles that without change.
 
 Sharing helps only when words really do share prefixes. If they do not, a trie has one node per letter of every word, and each node is far bigger than the letter it stands for.
 
@@ -182,9 +182,9 @@ Sharing helps only when words really do share prefixes. If they do not, a trie h
 
 ```deep-dive
 title: Deep dive: long chains, and the radix tree
-Insert the single word `banana` into an empty trie and you get six nodes in a row, each with exactly one child. Five of them make no decision at all: there is only one way to go.
+Insert the single word `banana` into an empty trie and you get six nodes in a row. Five of them have exactly one child and make no decision at all: there is only one way to go.
 
-A **radix tree** (also called a compressed trie) removes that waste. Every node that is an only child is merged into its parent, so a link can carry a run of letters instead of one. `banana` becomes one link labelled `banana`. Add `band` and the link splits at the point where the words part: `ban`, then `ana` and `d`.
+A **radix tree** (also called a compressed trie) removes that waste. Every node that is an only child is merged into its parent (unless a word ends at the parent), so a link can carry a run of letters instead of one. `banana` becomes one link labelled `banana`. Add `band` and the link splits at the point where the words part: `ban`, then `ana` and `d`.
 
 The steps of a search stay the same idea: follow the link that matches, then check the end mark. What changes is the number of nodes, which now grows with the number of words and forks instead of the number of letters. Routers store IP address prefixes in compressed tries of this kind.
 ```

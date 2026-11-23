@@ -1,6 +1,6 @@
 # Contributor Guide
 
-This project is intentionally beginner friendly. Write code that a new HTML, CSS, and JavaScript learner can read.
+This project is closed source; contributions are by invitation. Write code that a new HTML, CSS, and JavaScript learner can read. The app is Next.js and React (see the README).
 
 ## Working Rules
 
@@ -14,10 +14,12 @@ This project is intentionally beginner friendly. Write code that a new HTML, CSS
 ## Common Commands
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 pnpm test
 pnpm build
+pnpm test:e2e        # browser tests, needs the Clerk keys
+pnpm build:plugin    # after changing mcp/server.js or lesson Markdown
 pnpm dlx vercel deploy -y --target preview
 ```
 
@@ -68,12 +70,14 @@ changes
 
 ## How To Add A New Lesson
 
-1. Create a Markdown file in the right folder.
-2. Add that file to `src/content/curriculum.js`.
-3. Add language examples in `src/content/languageExamples.js` when the concept has meaningful language differences.
+The full steps are in the [Content Guide](./CONTENT_GUIDE.md). In short:
+
+1. Create a Markdown file in the right folder, and its Bangla copy under `src/content/bn/`.
+2. Add the lesson to `src/content/curriculum.js` and its Bangla title, summary and goals to `src/content/bn/curriculum.js`.
+3. Add two coding exercises in `src/content/exercises/` and practice problems in `src/content/practice.js`. The unit tests check both.
 4. Run `pnpm dev` (needs `.env.local` with the Clerk keys, see the README) and open the lesson in the browser. Its URL is `/en/<section-id>/<lesson-id>`, and `/bn/...` for Bangla.
-5. Run `pnpm test` and `pnpm build`.
-6. Commit the lesson and registry update together.
+5. Run `pnpm test`, `pnpm build` and `pnpm build:plugin` (the plugin bundles the lesson Markdown; CI fails if it is out of date).
+6. Commit the lesson, registry update and plugin bundle together.
 
 Example folders:
 

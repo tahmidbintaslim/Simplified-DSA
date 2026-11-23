@@ -21,7 +21,7 @@ The answer to the big question is built from the answers to smaller copies of th
 
 ## Why Plain Recursion Is Slow
 
-The formula turns straight into a function that calls itself, the way recursive depth-first search did in the graph lesson:
+The formula turns straight into a function that calls itself. Such a function is called **recursive**, and the technique **recursion** (the graph lesson's deep dive used it for depth-first search). Nothing special happens when a function calls itself: `ways(5)` starts `ways(4)` like any other function call, waits for the number that comes back, does the same with `ways(3)`, then adds the two. Every call asks about a smaller `n`, so sooner or later a call reaches a base case, which returns 1 without calling anything. That is what makes the calls stop.
 
 ```text
 ways(n):
@@ -35,7 +35,7 @@ It is correct, and it is very slow. `ways(5)` asks for `ways(4)` and `ways(3)`. 
 call-tree
 ```
 
-Each circle is a call, and the same few questions fill the whole picture. There are only six different questions in the tree for `ways(5)` (`ways(0)` to `ways(5)`), yet it makes 15 calls. One more step and it is 25. Every extra step multiplies the work by about 1.6, so `ways(30)` makes 2,692,537 calls to produce a single number. When the sub-questions repeat like this, we say they **overlap**.
+Each circle is a call, and the same few questions fill the whole picture. There are only six different questions in the tree for `ways(5)` (`ways(0)` to `ways(5)`), yet it makes 15 calls. One more step and it is 25. Every extra step multiplies the work by about 1.6. Growth that multiplies with every step is called **exponential**, and it gets out of hand fast: `ways(30)` makes 2,692,537 calls to produce a single number. When the sub-questions repeat like this, we say they **overlap**.
 
 ```quiz
 Q: In the call tree of ways(5), with nothing remembered, how many times is ways(2) worked out?

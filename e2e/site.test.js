@@ -673,8 +673,7 @@ test('study panel: write code against tests, take the quiz, find practice proble
   // A loop that never ends is stopped instead of freezing the page.
   await editor.fill('function nope() { while (true) {} }\nwhile (true) {}');
   await page.click('.codelab-actions .is-primary');
-  await page.waitForSelector('.codelab-output .codelab-bad', { timeout: 6000 });
-  assert.match(await page.textContent('.codelab-output'), /2 seconds/);
+  await page.waitForFunction(() => /2 seconds/.test(document.querySelector('.codelab-output').textContent), null, { timeout: 6000 });
   // The reference solution passes every test.
   await page.click('.codelab-actions button:has-text("Show a solution")');
   await editor.fill(await page.textContent('.codelab-solution'));
@@ -709,7 +708,7 @@ test('study panel: write code against tests, take the quiz, find practice proble
 test('section exam: no feedback until the end, then a score and a review', async () => {
   const { page, errors } = await open('/exams/patterns');
   await page.click('button:has-text("Start the exam")');
-  const total = Number((await page.textContent('.exam-bar')).match(/of (\d+)/)[1]);
+  const total = Number((await page.textContent('.exam-bar span >> nth=0')).match(/of (\d+)/)[1]);
   for (let i = 0; i < total; i++) {
     await page.locator('.exam-question [data-pick]').first().click();
     assert.equal(await page.locator('.exam-question .is-right, .exam-question .is-wrong').count(), 0, 'no answer is revealed during the exam');
