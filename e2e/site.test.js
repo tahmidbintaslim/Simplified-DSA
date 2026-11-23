@@ -684,7 +684,8 @@ test('study panel: write code against tests, take the quiz, find practice proble
   // The code is still there after a reload.
   await page.reload();
   await page.click('#study-tab-code');
-  assert.match(await editor.inputValue(), /return|=>/);
+  // The saved code is restored just after the panel mounts, so wait for it.
+  await page.waitForFunction(() => /return|=>/.test(document.querySelector('#codelab-editor').value));
 
   await page.click('#study-tab-quiz');
   await page.locator('.study-pane [data-quiz-option="true"]').click();
