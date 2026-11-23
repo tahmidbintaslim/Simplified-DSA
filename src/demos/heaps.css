@@ -1,0 +1,75 @@
+/* ---------- Heaps demo: one heap, drawn as a tree and as an array ---------- */
+
+.heap-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+/* The tree always fits the stage; only a long array scrolls sideways. */
+.heap-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+.heap-svg {
+  max-width: 440px;
+  overflow: visible;
+}
+
+/* Dashed accent: the parent or children the moving value is checked against. */
+.heap-node.is-compare circle {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-dasharray: 4 3;
+}
+
+.heap-row .is-compare > .array-value,
+.swatch.heap-swatch-compare {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.heap-node.is-moved circle {
+  fill: var(--done-fill);
+  stroke: var(--done);
+}
+
+/* The array index of each tree position, so the two pictures can be matched. */
+.heap-slot {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.heap-row {
+  min-height: 62px;
+  margin: 0 auto;
+}
+
+.heap-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.heap-row > [data-key] ~ .heap-empty {
+  display: none;
+}
+
+.heap-out {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.heap-out[hidden] {
+  display: none;
+}
+
+.heap-status:empty {
+  display: none;
+}

@@ -1,0 +1,174 @@
+/* ---------- Heaps widget: heap index ---------- */
+
+.heap-index-tree {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 14px auto 0;
+  overflow: visible;
+}
+
+.heap-index-tree line {
+  stroke: var(--edge);
+  stroke-width: 2;
+  transition: stroke 220ms ease;
+}
+
+.heap-index-tree line.is-lit {
+  stroke: var(--look);
+  stroke-width: 3;
+}
+
+.heap-index-node {
+  cursor: pointer;
+}
+
+.heap-index-node circle {
+  fill: var(--raised);
+  stroke: var(--neutral-fill);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 220ms ease,
+    stroke 220ms ease;
+}
+
+.heap-index-node text {
+  fill: var(--ink-strong);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.heap-index-label {
+  margin: 14px 0 4px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Ten equal columns: the cells on the first row, the level brackets under them. */
+.heap-index-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px 3px;
+  max-width: 520px;
+}
+
+.heap-index-cell {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 0 4px;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink-strong);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.heap-index-cell:hover {
+  border-color: var(--accent-line);
+}
+
+.heap-index-cell small {
+  color: var(--faint);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.heap-index-level {
+  min-width: 0;
+  border-top: 2px solid var(--line-strong);
+  padding-top: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Gold: the chosen value. Dashed accent: its parent. Teal: its children.
+   The .widget prefix beats the shared [aria-pressed="true"] accent look. */
+.widget .heap-index-cell.is-self {
+  border-color: var(--look);
+  background: var(--look-fill);
+  color: var(--on-look);
+}
+
+.heap-index-node.is-self circle {
+  fill: var(--look-fill);
+  stroke: var(--look);
+}
+
+.heap-index-cell.is-parent {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.heap-index-node.is-parent circle {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-dasharray: 4 3;
+}
+
+.heap-index-cell.is-child {
+  border-color: var(--done);
+  background: var(--done-fill);
+}
+
+.heap-index-node.is-child circle {
+  fill: var(--done-fill);
+  stroke: var(--done);
+}
+
+.heap-index-cell.is-self small {
+  color: inherit;
+}
+
+.heap-index-math {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.heap-index-math div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  border-left: 3px solid var(--done);
+  padding-left: 8px;
+}
+
+.heap-index-math div.is-parent {
+  border-left: 3px dashed var(--accent);
+}
+
+.heap-index-math dt {
+  min-width: 6.5em;
+  color: var(--muted);
+}
+
+.heap-index-math dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.heap-index-math b {
+  color: var(--ink-strong);
+}

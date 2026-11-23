@@ -1,6 +1,8 @@
 import { notFound, redirect } from 'next/navigation';
 import { auth } from '@clerk/nextjs/server';
-import { allLessons, buildArticle, findLesson, lessonMarkdown, lessonPath } from '../../../../lib/lessons.js';
+import { allLessons, buildArticle, findLesson, lessonMarkdown, lessonPath, lessonQuizzes } from '../../../../lib/lessons.js';
+import { exercises } from '../../../../src/content/exercises/index.js';
+import { problems } from '../../../../src/content/practice.js';
 import { isLocale, LOCALES } from '../../../../lib/i18n.js';
 import { resourcesFor } from '../../../../lib/db.js';
 import { demos } from '../../../../src/demos/index.js';
@@ -55,6 +57,11 @@ export default async function LessonPage({ params }) {
           previous={card(lang, found.previous)}
           next={card(lang, found.next)}
           total={found.total}
+          exercises={exercises[lessonId] ?? []}
+          quizzes={lessonQuizzes(lang, sectionId, lessonId).quizzes}
+          problems={problems[lessonId] ?? []}
+          examHref={`/${lang}/exams/${sectionId}`}
+          lessonHref={lessonPath(lang, sectionId, lessonId)}
         >
           {resources.length ? <Resources lang={lang} resources={resources} /> : null}
         </LessonView>

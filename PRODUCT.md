@@ -14,7 +14,7 @@ web
 
 ## Product Purpose
 
-A free, open learning site that teaches data structures, algorithms and interview patterns so a beginner can see and predict every step, not just read about it. Success means a learner can trace an algorithm by hand, state what each step costs, and recognise when to reach for it.
+A free, closed-source learning site that teaches data structures, algorithms and interview patterns so a beginner can see and predict every step, not just read about it. Success means a learner can trace an algorithm by hand, state what each step costs, and recognise when to reach for it.
 
 ## Positioning
 
@@ -22,18 +22,19 @@ A free, open learning site that teaches data structures, algorithms and intervie
 
 ## Operating Context
 
-- Self-paced study: one lesson at a time (10–18 minutes), on a phone between classes or at a desk.
-- Lesson flow: analogy → small example traced by hand → quick quiz → interactive demo → brute force vs better → when to use it → cost table → common mistakes.
-- Learners drive demos themselves (Step, Back, Play, arrow keys, their own input) and mark lessons complete; progress stays in their browser.
+- Self-paced study: one lesson at a time (12 to 22 minutes), on a phone between classes or at a desk.
+- Lesson flow: analogy → small example traced by hand → quick quiz → interactive demo → brute force vs better → when to use it → cost table → common mistakes. A study panel beside the lesson holds its contents, two JavaScript coding exercises, its quizzes and outside practice problems.
+- Learners drive demos themselves (Step, Back, Play, arrow keys, their own input) and mark lessons complete; progress is saved to their account, with a copy in the browser.
 - Some learners continue in Claude with the connector at `https://dsa.tahmid.space/mcp` or the Claude Code plugin.
 
 ## Capabilities and Constraints
 
 - Stack: Next.js (App Router) + React, Markdown lessons rendered on the server by a small escaping renderer, Clerk sign-in, Neon Postgres, deployed on Vercel. English and Bangla at `/en` and `/bn`.
-- Lessons: 13 across Data Structures, Algorithms and Interview Patterns, each with an inline demo, quizzes and traced examples.
-- Free, with a free account required for lessons, simulators and quizzes. Progress and quiz answers are saved to the account; analytics (PostHog) only after consent (see `public/privacy.html`).
+- Lessons: 16 across Data Structures (7), Algorithms (5) and Interview Patterns (4), each with stepped figures, quizzes, teaching widgets, a step-through demo, two JavaScript coding exercises run in a Web Worker, and 6 to 8 outside practice problems.
+- Hubs: simulators with missions, lesson quizzes, a timed exam per section, and a practice page. Search with Ctrl/Cmd+K.
+- Free, with a free account required for lessons, simulators, quizzes and exams; the home page and hub pages are public. Completed lessons, quiz answers and mission progress are saved to the account. Exam scores and solved exercises are not; analytics (PostHog) only after consent (see `public/privacy.html`).
 - Terminology used consistently: lesson, demo, step, trace, pattern, cost (Big O).
-- Open decisions: rename (waits for user research), light vs dark theme, a home/course-map page.
+- Open decisions: rename (waits for user research). Both themes and the home page with a course map are built.
 
 ## Brand Commitments
 
@@ -44,7 +45,7 @@ A free, open learning site that teaches data structures, algorithms and intervie
 
 ## Evidence on Hand
 
-- 13 lessons with traced examples, quizzes and demos (`src/content/`).
+- 16 lessons with traced examples, quizzes, demos, exercises and practice problems (`src/content/`), all with a Bangla version that a native speaker has not yet reviewed.
 - Design critique: 25/40, priority issues and personas (`.impeccable/critique/`).
 - Research on how VisuAlgo, Hello Interview, InterviewRank, AlgoMaster and Expora teach (summarised in PR #14).
 - No testimonials, user numbers or learner research yet. Do not invent any.

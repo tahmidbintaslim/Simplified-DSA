@@ -980,3 +980,6 @@ export const upcomingResources = [
     note_en: 'Counting grid paths: a gentle first two-dimensional DP in Bangla.',
     note_bn: 'গ্রিডে পথ গোনা: বাংলায় দুই মাত্রার DP-এর সহজ শুরু।' },
 ];
+
+// Heaps, tries and dynamic programming are lessons now: their resources join the library.
+resources.push(...upcomingResources);

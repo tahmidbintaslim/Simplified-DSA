@@ -1,0 +1,108 @@
+/* ---------- Tries widget: end mark ---------- */
+
+.end-mark-stored {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.end-mark-tree {
+  display: block;
+  width: 100%;
+  margin: 12px auto 16px;
+}
+
+.end-mark-edge {
+  stroke: var(--edge);
+  stroke-width: 2;
+}
+
+.end-mark-edge.is-path {
+  stroke: var(--done);
+  stroke-width: 3;
+}
+
+.end-mark-node circle {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  transition:
+    fill 220ms ease,
+    stroke 220ms ease;
+}
+
+.end-mark-node .end-mark-root {
+  fill: var(--line-strong);
+}
+
+/* The end mark: an inner ring. The bug switch takes every ring away. */
+.end-mark-node .end-mark-ring {
+  fill: none;
+  stroke: var(--ink-strong);
+  stroke-width: 1.5;
+  transition: opacity 220ms ease;
+}
+
+.end-mark-tree.is-bugged .end-mark-ring {
+  opacity: 0;
+}
+
+.end-mark-node.is-path circle:first-child,
+.end-mark-node.is-hit circle:first-child {
+  fill: var(--done-fill);
+  stroke: var(--done);
+}
+
+.end-mark-node.is-hit circle:first-child {
+  stroke-width: 3.5;
+}
+
+.end-mark-node.is-miss circle:first-child {
+  fill: var(--danger-fill);
+  stroke: var(--danger);
+  stroke-width: 3;
+}
+
+.end-mark-node text {
+  fill: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.end-mark-label {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.end-mark-query {
+  font-family: var(--font-mono);
+}
+
+.end-mark-switch {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.end-mark-verdict {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.end-mark-verdict strong {
+  display: inline-block;
+  color: var(--ink-strong);
+}
+
+.end-mark-verdict.is-bad strong {
+  color: var(--danger-ink);
+  text-decoration: line-through;
+}

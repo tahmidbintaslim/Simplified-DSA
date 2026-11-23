@@ -1,6 +1,6 @@
 # Content Guide
 
-Lessons live as Markdown files. The app imports those files and renders them in the browser. Language-specific examples live beside the lessons as JavaScript data.
+Lessons live as Markdown files. The server reads those files and renders them to HTML; the interactive parts are mounted in the browser. Language-specific examples live beside the lessons as JavaScript data.
 
 ## Folder Rules
 
@@ -305,3 +305,56 @@ A Bangla lesson lives at `src/content/bn/<section>/<lesson>.md`. Until that file
 ## Outside resources
 
 The "Go deeper" panel reads the `resources` table. Add a resource to `db/resources.js` (our own one-line notes in both languages, never copied text), then run `pnpm db:seed`. `tests/i18n.test.js` checks every entry and that each lesson has at least one.
+
+## Coding exercises
+
+Each lesson has two exercises in `src/content/exercises/<lesson-id>.js`, registered in `src/content/exercises/index.js` and shown in the lesson's study panel. `tests/study.test.js` checks that every solution passes its tests and every starter does not.
+
+File: `src/content/exercises/<lesson-id>.js` (new). JavaScript only. The site
+runs the learner's code in a Web Worker and compares results with deep
+equality, so everything must be plain JSON data.
+
+```js
+export default [
+  {
+    id: 'reverse-in-place',            // kebab-case, unique in the file
+    title: { en: 'Reverse an array in place', bn: '...' },
+    // 2-5 short sentences. Plain text, no markdown. Say exactly what to return.
+    prompt: { en: '...', bn: '...' },
+    fn: 'reverseInPlace',              // the function the tests call
+    // What the learner starts with: signature + a one-line comment. Must NOT pass.
+    starter: 'function reverseInPlace(values) {\n  // swap from both ends\n}\n',
+    // A correct, readable reference answer using the lesson's idea (not a library one-liner).
+    solution: 'function reverseInPlace(values) {\n  ...\n}\n',
+    // 4-7 cases incl. edge cases (empty, one item, duplicates). args is the argument LIST.
+    tests: [
+      { args: [[1, 2, 3]], expect: [3, 2, 1] },
+      { args: [[]], expect: [] },
+    ],
+    hint: { en: 'One sentence that unblocks without giving the code.', bn: '...' },
+  },
+];
+```
+
+Rules:
+- Exactly 2 exercises per lesson: the first applies the lesson's core idea
+  directly (a beginner who just read the lesson can do it in ~10 lines); the
+  second is one notch harder and is a classic interview-style use of the idea.
+- The function must be pure with respect to the tests: return the answer
+  (returning the same array you mutated is fine). No console, no DOM, no
+  randomness, no time. Inputs small (arrays under 30 items) so a slow brute
+  force still finishes.
+- Where the natural input is a linked list or tree, pass it as plain data the
+  prompt describes (e.g. an array of values, or nested `{ value, next }` /
+  `{ value, left, right }` objects with `null`), and say so in the prompt.
+- If several answers are valid (e.g. "any pair"), redesign the task so there
+  is one right answer (e.g. "return the indexes, smallest first").
+- Bangla: natural teacher's Bangla, technical terms as the Bangla lessons in
+  `src/content/bn/` write them. Code, identifiers and literals stay as they are.
+- Before finishing, run every `solution` against its `tests` with node (eval
+  the code, call fn with structuredClone(args), deep-compare) and confirm ALL
+  pass, and confirm every `starter` does NOT pass. Report the result.
+
+## Practice problems
+
+`src/content/practice.js` lists problem-solving sites and, per lesson id, 6-8 problems on them (title, site, url, level, and a one-line reason in both languages). Only free problems, each link checked against the site.

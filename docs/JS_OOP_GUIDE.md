@@ -1,8 +1,8 @@
 # JavaScript and OOP Guide
 
-> **Historical note:** this guide walks through the original vanilla-JavaScript `App` class. The site is now a Next.js app (`app/`, `components/`); the demos, widgets and Markdown renderer it describes still live in `src/` and work the same way.
+> **Historical note:** this guide walks through the original vanilla-JavaScript `App` class. That class and `src/core/App.js` no longer exist. The site is now a Next.js app built from React function components (`app/`, `components/`); the demos, widgets and Markdown renderer in `src/` are plain modules, mostly functions. Read the sections below as general JavaScript and clean-code advice, not as a description of the current code.
 
-This project uses modern JavaScript with ES modules and small classes.
+This project uses modern JavaScript with ES modules. The current code is mostly functions and React components; `MarkdownRenderer` in `src/utils/markdown.js` is the one class.
 
 ## What Is A Class?
 
@@ -30,9 +30,9 @@ In this example:
 - `this.title` stores data on the object.
 - `printTitle()` is behavior.
 
-## How OOP Works In This Project
+## How OOP Worked In The Original App
 
-`App` is the main class. It owns the current UI state and decides what to render.
+`App` was the main class. It owns the current UI state and decides what to render.
 
 Current state:
 
@@ -142,7 +142,7 @@ Keep imports at the top of the file.
 
 Create a class when one concept has both state and behavior.
 
-Good future examples:
+Examples of concepts that fit a class:
 
 - `ArrayVisualizer`
 - `LessonProgress`
@@ -152,9 +152,9 @@ Good future examples:
 
 Do not create a class for one tiny function. Use a function instead.
 
-## Current OOP Pattern
+## The Original OOP Pattern
 
-`App` currently renders the page, listens for clicks, and chooses active lesson/language state.
+`App` rendered the page, listened for clicks, and chose the active lesson and language. Quizzes, progress, the code runner and the language tabs listed below now exist as React components and modules (`components/QuizRunner.js`, `src/core/progress.js`, `lib/runner.js`, `components/LanguageComparison.js`).
 
 When this grows, split behavior into new classes:
 

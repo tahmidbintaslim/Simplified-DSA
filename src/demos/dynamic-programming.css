@@ -1,0 +1,88 @@
+/* ---------- Dynamic programming demo: the table ---------- */
+
+.dp-table-fields {
+  display: contents;
+}
+
+/* Cells shrink to fit a phone instead of scrolling: at most 11 columns. */
+.dp-table-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+  gap: 6px;
+  max-width: calc(var(--cols, 1) * 58px);
+  margin: 0 auto;
+}
+
+.dp-table-cell {
+  position: relative;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+button.dp-table-cell {
+  cursor: pointer;
+}
+
+.dp-table-cell > .array-value {
+  min-height: 2.9em;
+  padding: 10px 0;
+  overflow: hidden;
+}
+
+.dp-table-grid.is-2d .dp-table-cell > .array-value {
+  min-height: 3.2em;
+}
+
+.dp-table-cell.is-gap > .array-value {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+/* The earlier cell a "take the smallest" step chose. */
+.dp-table-cell.is-pick > .array-value {
+  box-shadow: 0 0 0 2px var(--look);
+}
+
+.dp-table-cell.is-wall > .array-value {
+  border-color: var(--neutral-fill);
+  background: var(--neutral-fill);
+}
+
+button.dp-table-cell:hover > .array-value {
+  border-color: var(--accent-line);
+}
+
+/* Which way the value travels into the new cell. */
+.dp-table-cell[data-arrow]:not([data-arrow=""])::after {
+  content: attr(data-arrow);
+  position: absolute;
+  top: 0;
+  right: 4px;
+  color: var(--look);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.dp-table-wall-key[hidden] {
+  display: none;
+}
+
+.dp-table-status.is-error {
+  color: var(--danger-ink);
+}
+
+@media (max-width: 480px) {
+  .dp-table-grid {
+    gap: 3px;
+  }
+
+  .dp-table-cell > .array-value {
+    font-size: 0.82rem;
+  }
+}

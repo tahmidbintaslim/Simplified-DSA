@@ -21,6 +21,7 @@ export default function SiteFooter({ lang }) {
           <Link href={lessonPath(lang, first.id, first.lessons[0].id)}>{t.lessons}</Link>
           <Link href={`/${lang}/simulators`}>{t.simulators.nav}</Link>
           <Link href={`/${lang}/quizzes`}>{t.quizzes.nav}</Link>
+          <Link href={`/${lang}/practice`}>{t.practice.nav}</Link>
         </nav>
         <nav aria-label={site}>
           <h2>{site}</h2>

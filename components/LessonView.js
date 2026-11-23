@@ -13,6 +13,7 @@ import { loadProgress, mergeProgress, setComplete } from '../app/actions.js';
 import { answerQuiz } from './quiz.js';
 import Icon from './Icon.js';
 import LanguageComparison from './LanguageComparison.js';
+import StudyPanel from './StudyPanel.js';
 
 /**
  * One lesson. The article HTML is built (and escaped) on the server; here it
@@ -20,7 +21,7 @@ import LanguageComparison from './LanguageComparison.js';
  * widgets, the scrubbable worked examples, quizzes and "On this page".
  * React never re-renders the article, so mounted demos keep their state.
  */
-export default function LessonView({ lang, contentLang, lessonKey, html, headings, demoId, languageExamples, previous, next, total, children }) {
+export default function LessonView({ lang, contentLang, lessonKey, html, headings, demoId, languageExamples, previous, next, total, exercises = [], quizzes = [], problems = [], examHref, lessonHref, children }) {
   const t = dict(lang);
   const article = useRef(null);
   const [done, setDone] = useState(false);
@@ -159,16 +160,28 @@ export default function LessonView({ lang, contentLang, lessonKey, html, heading
           </nav>
         </footer>
       </div>
-      <nav className="toc" aria-label={t.onThisPage}>
-        <p><Icon name="list" /> {t.onThisPage}</p>
-        <ol>
-          {headings.map((h) => (
-            <li key={h.id}>
-              <a href={`#${h.id}`} aria-current={current === h.id ? 'true' : undefined} onClick={onClick}>{h.text}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <StudyPanel
+        lang={lang}
+        contentLang={contentLang}
+        lessonKey={lessonKey}
+        lessonHref={lessonHref}
+        exercises={exercises}
+        quizzes={quizzes}
+        problems={problems}
+        examHref={examHref}
+        toc={
+          <nav className="toc" aria-label={t.onThisPage}>
+            <p><Icon name="list" /> {t.onThisPage}</p>
+            <ol>
+              {headings.map((h) => (
+                <li key={h.id}>
+                  <a href={`#${h.id}`} aria-current={current === h.id ? 'true' : undefined} onClick={onClick}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+              </nav>
+        }
+      />
     </div>
   );
 }

@@ -1,0 +1,106 @@
+/* ---------- Trie demo ---------- */
+
+/* Drawn at its natural size: a wide trie scrolls inside .demo-stage. */
+.trie-svg {
+  display: block;
+  max-width: none;
+  margin: 0 auto;
+}
+
+.trie-input {
+  width: 7.5rem;
+  font-family: var(--font-mono);
+}
+
+.trie-edge {
+  stroke: var(--edge);
+  stroke-width: 2;
+  transition: stroke 200ms ease;
+}
+
+.trie-edge.is-path {
+  stroke: var(--done);
+  stroke-width: 3;
+}
+
+/* Nodes are positioned by transform (Motion) and scale from their centre. */
+.trie-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trie-node circle {
+  fill: var(--raised);
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  transition:
+    fill 200ms ease,
+    stroke 200ms ease;
+}
+
+.trie-root circle {
+  fill: var(--line-strong);
+}
+
+/* The end mark is a shape, not a colour: an inner ring, like a target. */
+.trie-node .trie-ring {
+  fill: none;
+  stroke: var(--ink-strong);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.trie-node.is-end .trie-ring {
+  opacity: 1;
+}
+
+.trie-node.is-path circle:first-child {
+  fill: var(--done-fill);
+  stroke: var(--done);
+}
+
+.trie-node.is-at circle:first-child {
+  fill: var(--look-fill);
+  stroke: var(--look);
+}
+
+.trie-node.is-miss circle:first-child {
+  fill: var(--danger-fill);
+  stroke: var(--danger);
+}
+
+.trie-node text {
+  fill: var(--ink-strong);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.trie-swatch-end {
+  border-color: var(--ink-strong);
+  border-radius: 50%;
+  background: var(--raised);
+  box-shadow: 0 0 0 2px var(--raised), 0 0 0 3.5px var(--line-strong);
+}
+
+.trie-swatch-miss {
+  border-color: var(--danger);
+  background: var(--danger-fill);
+}
+
+.trie-stored,
+.trie-results {
+  overflow-wrap: anywhere;
+}
+
+.trie-results {
+  min-height: 1.5em;
+}
+
+.demo-hint.trie-stored,
+.demo-hint.trie-results {
+  margin: 10px 0 0;
+}

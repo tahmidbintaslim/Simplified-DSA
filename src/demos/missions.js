@@ -4,7 +4,14 @@
  * did ({ op, ... }); a mission is done when `done(detail)` is true, `times`
  * times (default 1).
  */
+import { missions as heapsMissions } from './heaps.js';
+import { missions as triesMissions } from './tries.js';
+import { missions as dynamicProgrammingMissions } from './dynamic-programming.js';
+
 export const missions = {
+  'heap': heapsMissions,
+  'trie': triesMissions,
+  'dp-table': dynamicProgrammingMissions,
   'array-ops': [
     { id: 'read', en: 'Read any value by its index.', bn: 'ইনডেক্স দিয়ে যেকোনো একটা মান পড়ো।',
       hint: { en: 'One jump, no scan: O(1).', bn: 'এক লাফে, খোঁজা ছাড়া: O(1)।' },
