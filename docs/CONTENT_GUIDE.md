@@ -1,6 +1,6 @@
 # Content Guide
 
-Lessons live as Markdown files. The app imports those files and renders them in the browser. Language-specific examples live beside the lessons as JavaScript data.
+Lessons live as Markdown files. The server reads those files and renders them to HTML; the interactive parts are mounted in the browser. Language-specific examples live beside the lessons as JavaScript data.
 
 ## Folder Rules
 

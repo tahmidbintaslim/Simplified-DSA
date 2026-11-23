@@ -1,5 +1,6 @@
 /**
- * Browser tests: the built site in a real Chromium, driven like a learner would.
+ * Browser tests: the built site in a real browser (Chromium by default; CI also
+ * runs Firefox and WebKit via BROWSER), driven like a learner would.
  *
  * Run with `pnpm test:e2e` (it builds first). The unit tests in tests/ cover
  * the pure logic; these cover what only a browser shows: rendering, clicks,
