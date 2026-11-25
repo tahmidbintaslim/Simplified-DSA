@@ -23,6 +23,10 @@ let signedIn; // storage state of a signed-in learner (lessons need an account)
 const TEST_EMAIL = process.env.E2E_CLERK_USER_EMAIL || 'e2e+clerk_test@example.com';
 
 before(async () => {
+  // Without Clerk keys every page answers 500, so say so instead of failing every test.
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.CLERK_SECRET_KEY) {
+    throw new Error('Set NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY (Clerk dev instance) before running the browser tests. See README > Environment variables.');
+  }
   // The production build, as Vercel runs it (`pnpm test:e2e` builds first).
   const port = 4180 + Math.floor(Math.random() * 500);
   base = `http://localhost:${port}`;
