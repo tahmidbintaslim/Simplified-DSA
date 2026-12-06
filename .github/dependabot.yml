@@ -20,6 +20,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Delay routine action updates, not security updates.
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         patterns: ["*"]
