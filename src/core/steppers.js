@@ -1,4 +1,5 @@
-import { cellHtml, motionRow, motionRowHtml } from '../demos/motion.js';
+import { cellHtml, motionRow } from '../demos/motion.js';
+import { createStepperFigure } from './stepper-figure.js';
 
 /**
  * Worked examples you scrub through, in the middle of the reading.
@@ -28,22 +29,8 @@ export function hydrateSteppers(root, memory, words = ENGLISH) {
     const names = [...new Set(frames.flatMap((frame) => Object.keys(frame.pointers)))];
     const total = frames.length;
 
-    block.insertAdjacentHTML(
-      'beforeend',
-      `<figure class="cells-figure cells-live">
-        ${motionRowHtml()}
-        <figcaption aria-live="polite"></figcaption>
-        <div class="cells-steps-controls">
-          <button type="button" class="demo-button" data-stepper="prev" aria-label="${words.previous}">${words.back}</button>
-          <label class="demo-scrub"><span class="sr-only">${words.label}</span>
-            <input type="range" min="1" max="${total}" step="1" value="1" data-stepper="scrub" />
-          </label>
-          <button type="button" class="demo-button is-primary" data-stepper="next">${words.next}</button>
-          <span class="cells-steps-count" aria-hidden="true"></span>
-        </div>
-      </figure>`,
-    );
-    const live = block.querySelector('.cells-live');
+    const live = createStepperFigure(block.ownerDocument, total, words);
+    block.append(live);
     const stage = motionRow(live.querySelector('.motion-row'));
     const caption = live.querySelector('figcaption');
     const scrub = live.querySelector('[data-stepper="scrub"]');
