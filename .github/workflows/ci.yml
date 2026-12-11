@@ -69,7 +69,19 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # Lessons need an account, so the suite signs in to the Clerk dev
-      # instance. The keys are repository secrets.
+      # instance. The keys are repository secrets (Dependabot PRs read
+      # Dependabot secrets instead). Without them every page answers 500, so
+      # stop here with the reason rather than 32 unclear test failures.
+      - name: Check the Clerk secrets are set
+        env:
+          HAS_PUBLISHABLE_KEY: ${{ secrets.CLERK_PUBLISHABLE_KEY != '' }}
+          HAS_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY != '' }}
+        run: |
+          if [ "$HAS_PUBLISHABLE_KEY" != true ] || [ "$HAS_SECRET_KEY" != true ]; then
+            echo "::error title=Clerk secrets missing::Add CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY (Clerk dev instance) as repository secrets in Settings > Secrets and variables > Actions. The browser tests sign in and cannot run without them."
+            exit 1
+          fi
+
       - name: Build
         run: pnpm build
         env:

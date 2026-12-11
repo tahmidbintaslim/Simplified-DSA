@@ -154,7 +154,7 @@ pnpm test:e2e   # next build, then e2e/site.test.js with Playwright
 
 - **Unit tests** (`tests/`) cover the Markdown renderer, progress storage, the demo algorithms, the Bangla dictionary and lessons, the resource library, missions, the coding exercises (every solution passes its tests, every starter fails) and the MCP server over stdio and HTTP.
 - **Browser tests** (`e2e/site.test.js`) start the production build and sign in as a Clerk test user, so they need the two Clerk keys in the environment. They run in Chromium unless `BROWSER` says otherwise.
-- **CI** (`.github/workflows/ci.yml`) runs on pushes and pull requests to `main`: unit tests, the build, and a check that the committed plugin bundle is current. A second job runs the browser tests in Chromium, Firefox and WebKit. That job needs two repository secrets in GitHub Actions: `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`.
+- **CI** (`.github/workflows/ci.yml`) runs on pushes and pull requests to `main`: unit tests, the build, and a check that the committed plugin bundle is current. A second job runs the browser tests in Chromium, Firefox and WebKit. That job needs two repository secrets in GitHub Actions: `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (from the Clerk development instance). Without them the job stops at its first step with "Clerk secrets missing". Dependabot pull requests read Dependabot secrets, not Actions secrets, so add the same two there too.
 - **CodeQL** (`.github/workflows/codeql.yml`) scans the JavaScript.
 
 ## Deployment
