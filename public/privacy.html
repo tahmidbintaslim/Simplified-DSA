@@ -9,7 +9,7 @@
       } catch {}
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="What Simplified DSA collects: your account, and usage analytics only if you allow them." />
+    <meta name="description" content="What Simplified DSA collects: your account, cookie-free page view counts, and usage analytics only if you allow them." />
     <link rel="icon" type="image/png" href="/icon.png" />
     <title>Privacy | Simplified DSA</title>
     <style>
@@ -39,16 +39,18 @@
     <main>
       <p><a href="/">← Back to the lessons</a></p>
       <h1>Privacy</h1>
-      <p class="updated">Last updated: 18 November 2026</p>
+      <p class="updated">Last updated: 11 December 2026</p>
 
-      <p>Short version: Simplified DSA is free. To read the lessons you sign in with a free account. With your permission, we measure how the lessons are used so we can make them better. We never sell your data and we show no ads.</p>
+      <p>Short version: Simplified DSA is free. To read the lessons you sign in with a free account. We count page views and page speed without cookies, and with your permission we measure how the lessons are used so we can make them better. We never sell your data and we show no ads.</p>
 
       <h2>Your account</h2>
       <p>Accounts are run by <a href="https://clerk.com/legal/privacy">Clerk</a>, our sign-in provider. Clerk stores your email address (and your name and picture if you sign in with Google or GitHub) and keeps your session signed in with a cookie. We use your account only to let you in and to tell learners apart in our usage numbers. You can delete your account at any time from the account menu.</p>
 
       <h2>Usage analytics (only if you allow it)</h2>
-      <p>The first time you visit, a banner asks whether we may measure usage. If you choose "Allow", we use <a href="https://posthog.com/privacy">PostHog</a> (EU hosting) to record which pages you open, when you use a demo, your quiz answers (right or wrong) and when you mark a lesson complete. These events are linked to your account's internal ID, not your email. If you choose "No thanks", nothing is sent. You can change your mind by clearing this site's data in your browser.</p>
+      <p>The first time you visit, a banner asks whether we may measure usage. If you choose "Allow", we use <a href="https://posthog.com/privacy">PostHog</a> (EU hosting) to record which pages you open, when you use a demo, your quiz answers (right or wrong) and when you mark a lesson complete. These events are linked to your account's internal ID, not your email. If you choose "No thanks", nothing is sent to PostHog. You can change your mind by clearing this site's data in your browser.</p>
       <p>What you type into a demo stays in your browser and is never sent.</p>
+      <h2>Page views and speed (no cookies)</h2>
+      <p>Every page loads <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Web Analytics</a>, which counts page views and measures how fast pages load (Core Web Vitals). It sets no cookies, stores nothing in your browser and is not linked to your account. Like any web request, Cloudflare sees standard request data (such as your IP address, browser type and the page you opened). Blocking it in your browser does not affect the site.</p>
 
       <h2>Your progress</h2>
       <p>When you mark a lesson complete or answer a quiz, we save that to our database (Neon, a Postgres host) under your account's internal ID, so your progress follows you to other devices and we can see which questions confuse learners. We store which lesson, which quiz, whether the answer was right and the page language; never your email or anything you typed into a demo.</p>
