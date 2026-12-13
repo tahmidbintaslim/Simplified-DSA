@@ -64,8 +64,6 @@ export default async function RootLayout({ children }) {
             <Whimsy />
           </Suspense>
         </ClerkProvider>
-        {/* Cloudflare Web Analytics: cookie-free page views and Core Web Vitals (see public/privacy.html). The token is public. */}
-        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "905450e9f5294864b4db46e9cc4358c9"}' />
       </body>
     </html>
   );

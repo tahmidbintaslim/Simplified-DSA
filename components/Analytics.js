@@ -8,11 +8,26 @@ import { dict } from '../lib/i18n.js';
 /**
  * Product analytics with PostHog, only after the learner agrees (kept in this
  * browser). Without NEXT_PUBLIC_POSTHOG_KEY nothing loads and track() is a no-op.
+ * Cloudflare Web Analytics (cookie-free page views and Core Web Vitals) also loads
+ * only after that same "Allow", and only on the production site, so the promise
+ * "analytics only with consent" holds for both. The beacon token is public.
  * Signed-in learners are identified by their Clerk user id, never by email.
  */
 const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com';
 const CONSENT = 'simplified-dsa:analytics';
+const CF_HOST = 'dsa.tahmid.space';
+const CF_TOKEN = '905450e9f5294864b4db46e9cc4358c9';
+const onCfHost = () => typeof window !== 'undefined' && window.location.hostname === CF_HOST;
+
+function loadCloudflareBeacon() {
+  if (!onCfHost() || document.querySelector('script[data-cf-beacon]')) return;
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+  document.head.appendChild(s);
+}
 let ready = false;
 
 export function track(event, properties) {
@@ -33,7 +48,15 @@ export default function Analytics({ lang }) {
   const { user } = useUser();
   const pathname = usePathname();
 
-  useEffect(() => setConsent(readConsent() ?? 'ask'), []);
+  const [cfHost, setCfHost] = useState(false);
+  useEffect(() => {
+    setConsent(readConsent() ?? 'ask');
+    setCfHost(onCfHost());
+  }, []);
+
+  useEffect(() => {
+    if (consent === 'yes') loadCloudflareBeacon();
+  }, [consent]);
 
   useEffect(() => {
     if (!KEY || consent !== 'yes' || ready) return;
@@ -59,7 +82,8 @@ export default function Analytics({ lang }) {
     if (value === 'no' && ready) posthog.opt_out_capturing();
   };
 
-  if (!KEY || consent !== 'ask') return null;
+  // Ask only when something would actually be measured: PostHog is configured, or this is the production site (Cloudflare).
+  if ((!KEY && !cfHost) || consent !== 'ask') return null;
   return (
     <div className="consent-banner" role="region" aria-label={t.region}>
       <p>
