@@ -205,7 +205,7 @@ The 16 lessons, simulators with missions, quizzes, section exams, the practice h
 
 ## Contributing and security
 
-Simplified DSA is closed source. Issues and pull requests are by invitation. Working notes for collaborators are in [docs/](./docs/).
+Simplified DSA is closed source. Issues and pull requests are by invitation. Working notes for collaborators are in [docs/](./docs/): start with the [handover](./docs/HANDOVER.md) and the [design system](./docs/DESIGN_SYSTEM.md).
 
 Please report security problems privately, not in a public issue. See [SECURITY.md](./SECURITY.md).
 
