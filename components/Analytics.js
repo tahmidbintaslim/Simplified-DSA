@@ -11,6 +11,7 @@ import { dict } from '../lib/i18n.js';
  * Cloudflare Web Analytics (cookie-free page views and Core Web Vitals) also loads
  * only after that same "Allow", and only on the production site, so the promise
  * "analytics only with consent" holds for both. The beacon token is public.
+ * Microsoft Clarity follows the same rule.
  * Signed-in learners are identified by their Clerk user id, never by email.
  */
 const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
@@ -27,6 +28,18 @@ function loadCloudflareBeacon() {
   s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
   document.head.appendChild(s);
+}
+
+// Microsoft Clarity (session recordings and heatmaps): same rule as the beacon, after "Allow" and on the production site only. The project id is public.
+const CLARITY_ID = 'zut8lqft5y';
+function loadClarity() {
+  if (!onCfHost() || window.clarity) return;
+  window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+  document.head.appendChild(s);
+  window.clarity('consent');
 }
 let ready = false;
 
@@ -55,7 +68,9 @@ export default function Analytics({ lang }) {
   }, []);
 
   useEffect(() => {
-    if (consent === 'yes') loadCloudflareBeacon();
+    if (consent !== 'yes') return;
+    loadCloudflareBeacon();
+    loadClarity();
   }, [consent]);
 
   useEffect(() => {
@@ -80,6 +95,7 @@ export default function Analytics({ lang }) {
     }
     setConsent(value);
     if (value === 'no' && ready) posthog.opt_out_capturing();
+    if (value === 'no' && window.clarity) window.clarity('consent', false);
   };
 
   // Ask only when something would actually be measured: PostHog is configured, or this is the production site (Cloudflare).
