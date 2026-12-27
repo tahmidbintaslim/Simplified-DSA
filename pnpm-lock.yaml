@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@clerk/localizations':
-        specifier: ^4.26.3
-        version: 4.26.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^4.29.5
+        version: 4.29.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/nextjs':
         specifier: ^7.10.10
         version: 7.10.10(next@16.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -82,8 +82,8 @@ packages:
     resolution: {integrity: sha512-lK8FIY7KqnE+i4QGQzGyDUPUg+Qy9/zvJ2X23L0D8zKG6OzkYmvJtFwaxA9qgIfEdlWulGCE92LrAYJ7GiFN5A==}
     engines: {node: '>=20.9.0'}
 
-  '@clerk/localizations@4.26.3':
-    resolution: {integrity: sha512-qfuu/CJP7F0faOqsCexlV5rHTl6WPkxIuhR2lNajfEH0hDjo8DaOO6tMgu7i0QOadphMYtTSfRJPsPMVAa2M8Q==}
+  '@clerk/localizations@4.29.5':
+    resolution: {integrity: sha512-9yuUptU4Az/WHNni+h8qMK1lRk2KBa3z1BH+wDFAWCT5C+fV8hsb4kiZ8kroKS8yAnKdfz7i0HeM2e63Zgg6rA==}
     engines: {node: '>=20.9.0'}
 
   '@clerk/mosaic@0.21.0':
@@ -1421,9 +1421,9 @@ snapshots:
       - react
       - react-dom
 
-  '@clerk/localizations@4.26.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@clerk/localizations@4.29.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@clerk/shared': 4.48.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@clerk/shared': 4.53.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - react
       - react-dom
